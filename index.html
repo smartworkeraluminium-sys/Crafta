@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Crafta — Graphic Design Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Montserrat:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <!-- Top App Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand" title="Crafta v1">
+        <svg class="brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#2563eb"/>
+          <path d="M21.5 11.5C20.2 10 18.2 9 16 9C12.13 9 9 12.13 9 16C9 19.87 12.13 23 16 23C18.3 23 20.34 21.89 21.62 20.18" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="22" cy="16" r="2.2" fill="#93c5fd"/>
+        </svg>
+        <span class="brand-name" id="brandTitle">Crafta</span>
+      </div>
+
+      <div class="topbar-divider"></div>
+
+      <div class="history-group">
+        <button class="icon-btn" id="btnUndo" type="button" data-i18n-title="undo" title="Undo" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        </button>
+        <button class="icon-btn" id="btnRedo" type="button" data-i18n-title="redo" title="Redo" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+        </button>
+      </div>
+
+      <button class="pill-btn" id="btnCanvasSize" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h18"/></svg>
+        <span id="currentSizeLabel">1080 × 1080</span>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+      </div>
+
+      <button class="btn btn-outline" id="btnMyDesigns" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span data-i18n="myDesigns">My Designs</span>
+      </button>
+
+      <button class="btn btn-export" id="btnExport" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span data-i18n="export">Export</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <!-- Left Sidebar (Desktop) / Bottom Toolbar (Mobile) -->
+    <nav class="tool-nav" aria-label="Design Tools">
+      <button type="button" class="nav-tool-btn active" data-panel="templates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        <span data-i18n="templates">Templates</span>
+      </button>
+      <button type="button" class="nav-tool-btn" data-panel="text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        <span data-i18n="text">Text</span>
+      </button>
+      <button type="button" class="nav-tool-btn" data-panel="photos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span data-i18n="photos">Photos</span>
+      </button>
+      <button type="button" class="nav-tool-btn" data-panel="elements">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span data-i18n="elements">Elements</span>
+      </button>
+      <button type="button" class="nav-tool-btn" data-panel="background">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        <span data-i18n="background">Background</span>
+      </button>
+      <button type="button" class="nav-tool-btn" data-panel="layers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span data-i18n="layers">Layers</span>
+      </button>
+    </nav>
+
+    <!-- Tool Drawer Panel -->
+    <aside class="tool-drawer open" id="toolDrawer">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="drawerTitle" data-i18n="templates">Templates</h2>
+        <button type="button" class="icon-btn" id="btnCloseDrawer" aria-label="Close panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- 1. Templates Panel -->
+        <section class="tool-panel active" id="panel-templates">
+          <p class="panel-hint" data-i18n="templatesHint">Tap any starter template to load fully editable layers.</p>
+          <div class="templates-grid" id="templatesGrid"></div>
+        </section>
+
+        <!-- 2. Text Panel -->
+        <section class="tool-panel" id="panel-text">
+          <div class="stack-buttons">
+            <button type="button" class="btn btn-primary btn-block" id="btnAddHeading" data-i18n="addHeading">Add Heading</button>
+            <button type="button" class="btn btn-outline btn-block" id="btnAddSubheading" data-i18n="addSubheading">Add Subheading</button>
+            <button type="button" class="btn btn-outline btn-block" id="btnAddBody" data-i18n="addBody">Add Body Text</button>
+          </div>
+
+          <div class="panel-section">
+            <h3 class="section-label" data-i18n="textStyling">Text Styling</h3>
+
+            <div class="field-group">
+              <label for="textFontSelect" data-i18n="fontFamily">Font Family</label>
+              <select id="textFontSelect" class="form-control">
+                <option value="Plus Jakarta Sans">Plus Jakarta Sans (EN)</option>
+                <option value="Poppins">Poppins (EN)</option>
+                <option value="Montserrat">Montserrat (EN)</option>
+                <option value="Playfair Display">Playfair Display (EN Serif)</option>
+                <option value="Hind Siliguri">Hind Siliguri (বাংলা)</option>
+                <option value="Noto Serif Bengali">Noto Serif Bengali (বাংলা)</option>
+                <option value="Tiro Bangla">Tiro Bangla (বাংলা)</option>
+                <option value="Noto Sans Devanagari">Noto Sans Devanagari (हिन्दी)</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group flex-1">
+                <label for="textSizeInput" data-i18n="fontSize">Size</label>
+                <input type="number" id="textSizeInput" class="form-control" min="8" max="400" value="48" />
+              </div>
+              <div class="field-group">
+                <label for="textColorInput" data-i18n="color">Color</label>
+                <input type="color" id="textColorInput" class="color-input" value="#0f172a" />
+              </div>
+            </div>
+
+            <div class="btn-group-row">
+              <button type="button" class="toggle-btn" id="btnTextBold" title="Bold"><strong>B</strong></button>
+              <button type="button" class="toggle-btn" id="btnTextItalic" title="Italic"><em>I</em></button>
+              <button type="button" class="toggle-btn" id="btnTextUnderline" title="Underline"><u>U</u></button>
+              <span class="mini-divider"></span>
+              <button type="button" class="toggle-btn" id="btnAlignLeft" title="Align Left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+              </button>
+              <button type="button" class="toggle-btn" id="btnAlignCenter" title="Align Center">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="10" x2="6" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="18" y1="18" x2="6" y2="18"/></svg>
+              </button>
+              <button type="button" class="toggle-btn" id="btnAlignRight" title="Align Right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/></svg>
+              </button>
+            </div>
+
+            <div class="field-group">
+              <div class="range-header">
+                <label for="textCharSpacing" data-i18n="letterSpacing">Letter Spacing</label>
+                <span id="textCharSpacingVal">0</span>
+              </div>
+              <input type="range" id="textCharSpacing" min="-100" max="400" step="10" value="0" />
+            </div>
+
+            <div class="field-group">
+              <div class="range-header">
+                <label for="textLineHeight" data-i18n="lineSpacing">Line Spacing</label>
+                <span id="textLineHeightVal">1.2</span>
+              </div>
+              <input type="range" id="textLineHeight" min="0.7" max="2.5" step="0.05" value="1.2" />
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="textStrokeColor" data-i18n="outlineColor">Outline</label>
+                <input type="color" id="textStrokeColor" class="color-input" value="#ffffff" />
+              </div>
+              <div class="field-group flex-1">
+                <div class="range-header">
+                  <label for="textStrokeWidth" data-i18n="outlineWidth">Outline Width</label>
+                  <span id="textStrokeWidthVal">0</span>
+                </div>
+                <input type="range" id="textStrokeWidth" min="0" max="15" step="0.5" value="0" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="checkbox-row">
+                <input type="checkbox" id="textShadowToggle" />
+                <span data-i18n="dropShadow">Drop Shadow</span>
+              </label>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="textShadowColor" data-i18n="shadowColor">Shadow</label>
+                <input type="color" id="textShadowColor" class="color-input" value="#0f172a" />
+              </div>
+              <div class="field-group flex-1">
+                <div class="range-header">
+                  <label for="textShadowBlur" data-i18n="shadowBlur">Blur</label>
+                  <span id="textShadowBlurVal">8</span>
+                </div>
+                <input type="range" id="textShadowBlur" min="0" max="40" step="1" value="8" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Photos Panel -->
+        <section class="tool-panel" id="panel-photos">
+          <input type="file" id="photoFileInput" accept="image/*" hidden />
+          <button type="button" class="btn btn-primary btn-block" id="btnUploadPhoto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span data-i18n="uploadPhoto">Upload Photo</span>
+          </button>
+
+          <div class="panel-section" id="photoControls">
+            <h3 class="section-label" data-i18n="photoAdjustments">Photo Adjustments</h3>
+
+            <div class="field-group">
+              <div class="range-header">
+                <label for="photoBrightness" data-i18n="brightness">Brightness</label>
+                <span id="photoBrightnessVal">0</span>
+              </div>
+              <input type="range" id="photoBrightness" min="-0.6" max="0.6" step="0.05" value="0" />
+            </div>
+
+            <div class="field-group">
+              <div class="range-header">
+                <label for="photoContrast" data-i18n="contrast">Contrast</label>
+                <span id="photoContrastVal">0</span>
+              </div>
+              <input type="range" id="photoContrast" min="-0.6" max="0.6" step="0.05" value="0" />
+            </div>
+
+            <div class="field-group">
+              <div class="range-header">
+                <label for="photoSaturation" data-i18n="saturation">Saturation</label>
+                <span id="photoSaturationVal">0</span>
+              </div>
+              <input type="range" id="photoSaturation" min="-1" max="1" step="0.05" value="0" />
+            </div>
+
+            <div class="field-group">
+              <div class="range-header">
+                <label for="photoOpacity" data-i18n="opacity">Opacity</label>
+                <span id="photoOpacityVal">100%</span>
+              </div>
+              <input type="range" id="photoOpacity" min="0.1" max="1" step="0.05" value="1" />
+            </div>
+
+            <div class="btn-grid-2">
+              <button type="button" class="btn btn-outline btn-sm" id="btnPhotoGrayscale" data-i18n="grayscale">Grayscale</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnPhotoSepia" data-i18n="sepia">Sepia</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnPhotoFlipH" data-i18n="flipH">Flip H</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnPhotoFlipV" data-i18n="flipV">Flip V</button>
+            </div>
+
+            <div class="field-group" style="margin-top:12px;">
+              <div class="range-header">
+                <label for="photoRadius" data-i18n="roundedMask">Rounded Corners</label>
+                <span id="photoRadiusVal">0</span>
+              </div>
+              <input type="range" id="photoRadius" min="0" max="200" step="5" value="0" />
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="photoBorderColor" data-i18n="borderColor">Border</label>
+                <input type="color" id="photoBorderColor" class="color-input" value="#2563eb" />
+              </div>
+              <div class="field-group flex-1">
+                <div class="range-header">
+                  <label for="photoBorderWidth" data-i18n="borderWidth">Border Width</label>
+                  <span id="photoBorderWidthVal">0</span>
+                </div>
+                <input type="range" id="photoBorderWidth" min="0" max="30" step="1" value="0" />
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline btn-block btn-sm" id="btnPhotoReset" data-i18n="resetFilters">Reset Photo</button>
+          </div>
+        </section>
+
+        <!-- 4. Elements Panel -->
+        <section class="tool-panel" id="panel-elements">
+          <div class="field-row">
+            <div class="field-group flex-1">
+              <label for="elFillColor" data-i18n="fillColor">Fill Color</label>
+              <input type="color" id="elFillColor" class="color-input full" value="#2563eb" />
+            </div>
+            <div class="field-group flex-1">
+              <label for="elStrokeColor" data-i18n="strokeColor">Stroke Color</label>
+              <input type="color" id="elStrokeColor" class="color-input full" value="#0f172a" />
+            </div>
+          </div>
+
+          <h3 class="section-label" data-i18n="shapes">Shapes</h3>
+          <div class="elements-grid" id="shapesGrid"></div>
+
+          <h3 class="section-label" data-i18n="stickersIcons">SVG Icons</h3>
+          <div class="elements-grid" id="iconsGrid"></div>
+        </section>
+
+        <!-- 5. Background Panel -->
+        <section class="tool-panel" id="panel-background">
+          <h3 class="section-label" data-i18n="solidColor">Solid Color</h3>
+          <div class="field-row align-center">
+            <input type="color" id="bgSolidColor" class="color-input" value="#ffffff" />
+            <div class="swatch-row" id="bgSwatches"></div>
+          </div>
+
+          <h3 class="section-label" data-i18n="gradients">Curated Gradients</h3>
+          <div class="gradients-grid" id="bgGradientsGrid"></div>
+
+          <h3 class="section-label" data-i18n="bgImage">Background Image</h3>
+          <input type="file" id="bgFileInput" accept="image/*" hidden />
+          <div class="stack-buttons">
+            <button type="button" class="btn btn-primary btn-block" id="btnUploadBg" data-i18n="uploadBgImage">Upload Background Image</button>
+            <button type="button" class="btn btn-outline btn-block btn-sm" id="btnClearBgImage" data-i18n="removeBgImage">Remove Background Image</button>
+          </div>
+        </section>
+
+        <!-- 6. Layers Panel -->
+        <section class="tool-panel" id="panel-layers">
+          <p class="panel-hint" data-i18n="layersHint">Manage order, lock, visibility, or remove objects.</p>
+          <div class="layers-list" id="layersList"></div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Center Workspace Stage -->
+    <main class="workspace-stage">
+      <!-- Context Properties Bar (Visible when object is selected) -->
+      <div class="context-bar hidden" id="contextBar">
+        <div class="ctx-group">
+          <label class="ctx-color-wrap" data-i18n-title="color" title="Color">
+            <input type="color" id="ctxColor" value="#2563eb" />
+            <span class="ctx-label" data-i18n="color">Color</span>
+          </label>
+          <label class="ctx-color-wrap" id="ctxStrokeWrap" data-i18n-title="strokeColor" title="Stroke">
+            <input type="color" id="ctxStrokeColor" value="#0f172a" />
+            <span class="ctx-label" data-i18n="stroke">Stroke</span>
+          </label>
+        </div>
+
+        <div class="ctx-group" id="ctxTextOnly">
+          <select id="ctxFont" class="ctx-select" aria-label="Font">
+            <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+            <option value="Poppins">Poppins</option>
+            <option value="Montserrat">Montserrat</option>
+            <option value="Playfair Display">Playfair Display</option>
+            <option value="Hind Siliguri">Hind Siliguri</option>
+            <option value="Noto Serif Bengali">Noto Serif Bengali</option>
+            <option value="Tiro Bangla">Tiro Bangla</option>
+            <option value="Noto Sans Devanagari">Noto Sans Devanagari</option>
+          </select>
+          <input type="number" id="ctxSize" class="ctx-num" min="8" max="400" value="48" aria-label="Font size" />
+        </div>
+
+        <div class="ctx-group">
+          <span class="ctx-label" data-i18n="opacity">Opacity</span>
+          <input type="range" id="ctxOpacity" class="ctx-range" min="0.1" max="1" step="0.05" value="1" />
+        </div>
+
+        <div class="ctx-group ctx-actions">
+          <button type="button" class="ctx-btn" id="ctxForward" data-i18n-title="bringForward" title="Bring Forward">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+          <button type="button" class="ctx-btn" id="ctxBackward" data-i18n-title="sendBackward" title="Send Backward">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button type="button" class="ctx-btn" id="ctxDuplicate" data-i18n-title="duplicate" title="Duplicate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button type="button" class="ctx-btn" id="ctxLock" data-i18n-title="lock" title="Lock / Unlock">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>
+          <button type="button" class="ctx-btn ctx-delete" id="ctxDelete" data-i18n-title="delete" title="Delete">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Canvas Viewport -->
+      <div class="canvas-viewport" id="canvasViewport">
+        <div class="canvas-wrapper" id="canvasWrapper">
+          <canvas id="craftaCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Multi-Page Strip & Zoom Footer -->
+      <div class="stage-footer">
+        <div class="page-strip">
+          <div class="page-tabs" id="pageTabs"></div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary btn-xs" id="btnAddPage" data-i18n="addPage">+ Add Page</button>
+            <button type="button" class="btn btn-outline btn-xs" id="btnDuplicatePage" data-i18n="duplicate">Duplicate</button>
+            <button type="button" class="btn btn-danger btn-xs" id="btnDeletePage" data-i18n="delete">Delete</button>
+          </div>
+        </div>
+
+        <div class="zoom-controls">
+          <button type="button" class="icon-btn-sm" id="btnZoomOut" title="Zoom Out">−</button>
+          <span class="zoom-label" id="zoomLabel">100%</span>
+          <button type="button" class="icon-btn-sm" id="btnZoomIn" title="Zoom In">+</button>
+          <button type="button" class="btn btn-outline btn-xs" id="btnZoomFit" data-i18n="fit">Fit</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Canvas Size Presets -->
+  <div class="modal-backdrop hidden" id="sizeModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 data-i18n="canvasSize">Canvas Size</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="sizeModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="presets-list" id="sizePresetsList"></div>
+        <div class="custom-size-box">
+          <h4 data-i18n="customSize">Custom Size (px)</h4>
+          <div class="field-row align-end">
+            <div class="field-group flex-1">
+              <label for="customWidth" data-i18n="width">Width</label>
+              <input type="number" id="customWidth" class="form-control" min="200" max="4000" value="1080" />
+            </div>
+            <span class="multiply-sign">×</span>
+            <div class="field-group flex-1">
+              <label for="customHeight" data-i18n="height">Height</label>
+              <input type="number" id="customHeight" class="form-control" min="200" max="4000" value="1080" />
+            </div>
+            <button type="button" class="btn btn-primary" id="btnApplyCustomSize" data-i18n="apply">Apply</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: My Designs (Local Storage) -->
+  <div class="modal-backdrop hidden" id="designsModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 data-i18n="myDesigns">My Designs</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="designsModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="save-project-row">
+          <input type="text" id="projectNameInput" class="form-control flex-1" data-i18n-placeholder="projectNamePlaceholder" placeholder="Enter project name..." />
+          <button type="button" class="btn btn-export" id="btnSaveProject" data-i18n="saveProject">Save Project</button>
+        </div>
+        <div class="saved-projects-grid" id="savedProjectsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Export HD PNG / JPG / Multi-Page PDF -->
+  <div class="modal-backdrop hidden" id="exportModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 data-i18n="exportDesign">Export Design</h3>
+        <button type="button" class="icon-btn modal-close" data-close-modal="exportModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="panel-hint" data-i18n="exportHint">Download your current page in crisp HD or export all pages as a single PDF.</p>
+        <div class="export-options">
+          <button type="button" class="export-card" id="btnExportPng">
+            <div class="export-card-title" data-i18n="downloadPng">HD PNG (2×)</div>
+            <div class="export-card-sub" data-i18n="downloadPngSub">Active page • Crisp high resolution</div>
+          </button>
+          <button type="button" class="export-card" id="btnExportJpg">
+            <div class="export-card-title" data-i18n="downloadJpg">HD JPG (2×)</div>
+            <div class="export-card-sub" data-i18n="downloadJpgSub">Active page • Lightweight for sharing</div>
+          </button>
+          <button type="button" class="export-card export-card-pdf" id="btnExportPdf">
+            <div class="export-card-title" data-i18n="downloadPdf">Multi-Page PDF</div>
+            <div class="export-card-sub" data-i18n="downloadPdfSub">All pages combined • Print ready</div>
+          </button>
+        </div>
+        <div class="export-status" id="exportStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
