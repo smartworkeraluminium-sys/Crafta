@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Crafta" />
-  <title>Crafta v4 — Complete Indian Design Studio</title>
+  <title>Crafta v4.1 — Minimal Indian Design Studio</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="manifest" id="pwaManifestLink" href="" />
@@ -15,7 +15,7 @@
   <!-- Google Fonts: English, Bengali & Hindi Handwriting + Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Atma:wght@500;700&family=Dancing+Script:wght@600;700&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Kalam:wght@400;700&family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Pacifico&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&family=Rozha+One&family=Tiro+Bangla&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atma:wght@500;700&family=Dancing+Script:wght@600;700&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Pacifico&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&family=Rozha+One&family=Tiro+Bangla&display=swap" rel="stylesheet" />
 
   <!-- jsPDF for Multi-Page HD PDF Export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -24,16 +24,13 @@
 </head>
 <body>
   <!-- =========================================================
-       1. WELCOMING HOME SCREEN DASHBOARD (v4)
+       1. ULTRA-CLEAN MINIMAL HOME SCREEN (v4.1)
        ========================================================= -->
   <div id="homeView" class="home-view">
     <header class="home-header">
       <div class="home-brand">
         <img src="logo.png" alt="Crafta Logo" class="brand-logo" onerror="this.src=window.CRAFTA_FALLBACK_LOGO" />
-        <div class="home-brand-text">
-          <span class="brand-name">Crafta</span>
-          <span class="brand-badge">v4</span>
-        </div>
+        <span class="brand-name">Crafta</span>
       </div>
       <div class="home-header-actions">
         <div class="lang-pill-mini" role="group" aria-label="Language">
@@ -41,125 +38,113 @@
           <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
           <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
         </div>
-        <button type="button" id="btnHomeOpenEditor" class="btn btn-primary btn-sm">
-          <span>+</span> <span data-i18n="create_blank">Create Blank</span>
+        <button type="button" id="btnHomeInstall" class="btn btn-outline btn-sm hidden">
+          <span data-i18n="install_app">Install App</span>
+        </button>
+        <button type="button" id="btnHomeOpenEditor" class="btn btn-accent btn-sm">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="create_short">Create</span>
         </button>
       </div>
     </header>
 
     <main class="home-main">
-      <!-- Hero Banner -->
-      <section class="home-hero">
-        <div class="hero-content">
-          <div class="hero-logo-wrap">
-            <img src="logo.png" alt="Crafta" class="hero-logo" onerror="this.src=window.CRAFTA_FALLBACK_LOGO" />
-            <span class="hero-tag" data-i18n="hero_tag">Complete Indian Design Studio</span>
+      <!-- Quiet Studio Heading -->
+      <section class="home-intro">
+        <div class="home-intro-text">
+          <h1 class="home-title" data-i18n="hero_title">What will you design today?</h1>
+          <p class="home-subtitle" data-i18n="hero_subtitle">Posters, wedding cards, shop offers, thumbnails &amp; project pages — in English, Bengali &amp; Hindi.</p>
+        </div>
+        <button type="button" id="btnCreateBlank" class="btn btn-accent">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-i18n="create_blank_design">Create Blank Design</span>
+        </button>
+      </section>
+
+      <!-- Clean Horizontal Quick-Icon Row (Soft Circular Light-Gray Badges) -->
+      <section class="home-section">
+        <div class="quick-icon-row" id="homeSizePills">
+          <button type="button" class="quick-icon-item size-pill" data-w="1080" data-h="1520" data-cat="festivals" data-sub="Wedding">
+            <span class="quick-icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5C1.2 9.4 2.7 5.5 6.3 5.5c2.1 0 3.7 1.2 5.7 3.2 2-2 3.6-3.2 5.7-3.2 3.6 0 5.1 3.9 3.3 7-2.5 4.15-9 8.5-9 8.5z"/></svg>
+            </span>
+            <span class="quick-icon-label" data-i18n="q_wedding">Wedding</span>
+          </button>
+
+          <button type="button" class="quick-icon-item size-pill" data-w="1080" data-h="1520" data-cat="business" data-sub="Menu & Price">
+            <span class="quick-icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 10h16M4 15h10M4 20h10"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg>
+            </span>
+            <span class="quick-icon-label" data-i18n="q_menu">Menu Card</span>
+          </button>
+
+          <button type="button" class="quick-icon-item size-pill" data-w="1080" data-h="1080" data-cat="social" data-sub="Instagram Post">
+            <span class="quick-icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+            </span>
+            <span class="quick-icon-label" data-i18n="q_instagram">Instagram</span>
+          </button>
+
+          <button type="button" class="quick-icon-item size-pill" data-w="1200" data-h="630" data-cat="social" data-sub="Facebook Cover">
+            <span class="quick-icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M13 19v-6h2.2l.4-2.5H13V9c0-.8.3-1.3 1.4-1.3H16V5.5h-2c-2.2 0-3.5 1.3-3.5 3.4v1.6H8.5V13h2v6"/></svg>
+            </span>
+            <span class="quick-icon-label" data-i18n="q_facebook">Facebook</span>
+          </button>
+
+          <button type="button" class="quick-icon-item size-pill" data-w="1280" data-h="720" data-cat="social" data-sub="YouTube Thumbnail">
+            <span class="quick-icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="quick-icon-label" data-i18n="q_youtube">YouTube</span>
+          </button>
+
+          <button type="button" class="quick-icon-item size-pill" data-w="1050" data-h="600" data-cat="business" data-sub="Visiting Card">
+            <span class="quick-icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
+            </span>
+            <span class="quick-icon-label" data-i18n="q_business">Business</span>
+          </button>
+
+          <button type="button" class="quick-icon-item size-pill" data-w="1240" data-h="1754" data-cat="education" data-sub="Project Front Page">
+            <span class="quick-icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M8 12h8M8 16h6"/></svg>
+            </span>
+            <span class="quick-icon-label" data-i18n="q_frontpage">Front Page</span>
+          </button>
+
+          <button type="button" class="quick-icon-item size-pill" data-w="1080" data-h="1080" data-cat="" data-sub="">
+            <span class="quick-icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/><path d="M12 8v8M8 12h8"/></svg>
+            </span>
+            <span class="quick-icon-label" data-i18n="q_blank">Blank</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4 Main Category Flat Pill Tabs + Crisp Template Preview Cards -->
+      <section class="home-section">
+        <div class="section-head section-head-wrap">
+          <div class="home-cat-tabs" id="homeCategoryTabs" role="tablist">
+            <button type="button" class="cat-pill active" data-home-cat="festivals" data-i18n="cat_festivals">Festivals &amp; Occasions</button>
+            <button type="button" class="cat-pill" data-home-cat="business" data-i18n="cat_business">Business</button>
+            <button type="button" class="cat-pill" data-home-cat="social" data-i18n="cat_social">Social Media</button>
+            <button type="button" class="cat-pill" data-home-cat="education" data-i18n="cat_education">Education</button>
           </div>
-          <h1 class="hero-title" data-i18n="hero_title">Design Stunning Posters, Cards &amp; Ads in Minutes</h1>
-          <p class="hero-subtitle" data-i18n="hero_subtitle">Festivals, Business Offers, Wedding Cards, YouTube Thumbnails &amp; School Projects — with Bengali, Hindi &amp; English fonts.</p>
-          <div class="hero-cta-row">
-            <button type="button" id="btnCreateBlank" class="btn btn-amber btn-lg">
-              <span>✨</span> <span data-i18n="create_blank_design">+ Create Blank Design</span>
-            </button>
-            <button type="button" id="btnHomeInstall" class="btn btn-ghost-light btn-lg hidden">
-              <span>📲</span> <span data-i18n="install_app">Install Crafta App</span>
-            </button>
-          </div>
+          <button type="button" id="btnHomeBrowseCategory" class="link-btn" data-i18n="view_all_editor">Open in Studio →</button>
         </div>
-      </section>
-
-      <!-- Quick-Launch Size Pills -->
-      <section class="home-section">
-        <div class="section-head">
-          <h2 data-i18n="quick_sizes">Quick Start Sizes</h2>
-        </div>
-        <div class="size-pills-row" id="homeSizePills">
-          <button type="button" class="size-pill" data-w="1080" data-h="1520" data-cat="festivals" data-sub="Wedding">
-            <span class="pill-icon">💍</span>
-            <span class="pill-label" data-i18n="size_wedding">Wedding Card</span>
-            <span class="pill-dim">1080×1520</span>
-          </button>
-          <button type="button" class="size-pill" data-w="1280" data-h="720" data-cat="social" data-sub="YouTube Thumbnail">
-            <span class="pill-icon">▶️</span>
-            <span class="pill-label" data-i18n="size_youtube">YouTube Thumbnail</span>
-            <span class="pill-dim">1280×720</span>
-          </button>
-          <button type="button" class="size-pill" data-w="1080" data-h="1080" data-cat="social" data-sub="Instagram Post">
-            <span class="pill-icon">📸</span>
-            <span class="pill-label" data-i18n="size_instagram">Instagram Post</span>
-            <span class="pill-dim">1080×1080</span>
-          </button>
-          <button type="button" class="size-pill" data-w="1240" data-h="1754" data-cat="education" data-sub="Project Front Page">
-            <span class="pill-icon">📘</span>
-            <span class="pill-label" data-i18n="size_project">Project Front Page</span>
-            <span class="pill-dim">1240×1754</span>
-          </button>
-          <button type="button" class="size-pill" data-w="1050" data-h="600" data-cat="business" data-sub="Visiting Card">
-            <span class="pill-icon">🪪</span>
-            <span class="pill-label" data-i18n="size_visiting">Visiting Card</span>
-            <span class="pill-dim">1050×600</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- 4 Big Visual Category Cards -->
-      <section class="home-section">
-        <div class="section-head">
-          <h2 data-i18n="explore_categories">Explore Categories</h2>
-        </div>
-        <div class="category-cards-grid">
-          <button type="button" class="cat-card cat-festivals" data-open-cat="festivals">
-            <div class="cat-card-icon">🪔</div>
-            <div class="cat-card-body">
-              <h3 data-i18n="cat_festivals">Festivals &amp; Occasions</h3>
-              <p data-i18n="cat_festivals_desc">Wedding, Durga Puja, Diwali, Eid, Birthday</p>
-            </div>
-            <span class="cat-arrow">→</span>
-          </button>
-          <button type="button" class="cat-card cat-business" data-open-cat="business">
-            <div class="cat-card-icon">🏪</div>
-            <div class="cat-card-body">
-              <h3 data-i18n="cat_business">Business</h3>
-              <p data-i18n="cat_business_desc">Shop Offers, Visiting Cards, Menus, Flyers</p>
-            </div>
-            <span class="cat-arrow">→</span>
-          </button>
-          <button type="button" class="cat-card cat-social" data-open-cat="social">
-            <div class="cat-card-icon">📱</div>
-            <div class="cat-card-body">
-              <h3 data-i18n="cat_social">Social Media</h3>
-              <p data-i18n="cat_social_desc">Instagram, YouTube, WhatsApp Status</p>
-            </div>
-            <span class="cat-arrow">→</span>
-          </button>
-          <button type="button" class="cat-card cat-education" data-open-cat="education">
-            <div class="cat-card-icon">🎓</div>
-            <div class="cat-card-body">
-              <h3 data-i18n="cat_education">Education</h3>
-              <p data-i18n="cat_education_desc">Project Front Pages, Certificates, Notices</p>
-            </div>
-            <span class="cat-arrow">→</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Recent / My Designs Strip -->
-      <section class="home-section">
-        <div class="section-head">
-          <h2 data-i18n="recent_my_designs">Recent / My Designs</h2>
-          <button type="button" id="btnHomeViewAllDesigns" class="link-btn" data-i18n="open_editor">Open Editor →</button>
-        </div>
-        <div id="homeRecentStrip" class="recent-strip">
+        <div id="homeFeaturedStrip" class="home-template-grid">
           <!-- Populated by app.js -->
         </div>
       </section>
 
-      <!-- Featured Starter Templates Strip -->
+      <!-- Minimal Recent Designs Row -->
       <section class="home-section">
         <div class="section-head">
-          <h2 data-i18n="featured_templates">Popular Indian Templates</h2>
+          <h2 data-i18n="recent_my_designs">Recent Designs</h2>
+          <button type="button" id="btnHomeViewAllDesigns" class="link-btn" data-i18n="open_editor">Open Editor →</button>
         </div>
-        <div id="homeFeaturedStrip" class="recent-strip">
+        <div id="homeRecentStrip" class="recent-strip">
           <!-- Populated by app.js -->
         </div>
       </section>
@@ -167,22 +152,31 @@
   </div>
 
   <!-- =========================================================
-       2. EDITOR WORKSPACE (Clean Mobile Topbar + Sidebar/Drawer)
+       2. EDITOR WORKSPACE (Sleek Quiet Matte Chrome — 360px Safe)
        ========================================================= -->
   <div id="editorView" class="editor-view hidden">
-    <!-- Clean Mobile-Safe Top Bar (360px Safe!) -->
+    <!-- Pure White Top Bar with Monochrome Line Icons -->
     <header class="topbar">
       <div class="topbar-left">
-        <button type="button" id="btnBackHome" class="icon-btn" title="Back to Home" aria-label="Back to Home">🏠</button>
+        <button type="button" id="btnBackHome" class="icon-btn" title="Back to Home" aria-label="Back to Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+        </button>
         <img src="logo.png" alt="Crafta" class="topbar-logo" onerror="this.src=window.CRAFTA_FALLBACK_LOGO" />
-        <button type="button" id="btnUndo" class="icon-btn" title="Undo" aria-label="Undo">↩️</button>
-        <button type="button" id="btnRedo" class="icon-btn" title="Redo" aria-label="Redo">↪️</button>
+        <button type="button" id="btnUndo" class="icon-btn" title="Undo" aria-label="Undo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        </button>
+        <button type="button" id="btnRedo" class="icon-btn" title="Redo" aria-label="Redo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+        </button>
         <button type="button" id="btnCanvasSize" class="size-chip" title="Canvas Size">1080×1080</button>
       </div>
       <div class="topbar-right">
-        <button type="button" id="btnQuickSave" class="icon-btn" title="Save Design" aria-label="Save Design">💾</button>
+        <button type="button" id="btnQuickSave" class="icon-btn" title="Save Design" aria-label="Save Design">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        </button>
         <button type="button" id="btnOpenExport" class="btn btn-export">
-          <span>⬇️</span> <span data-i18n="export">Export</span>
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="export">Export</span>
         </button>
       </div>
     </header>
@@ -191,35 +185,39 @@
       <!-- Navigation Rail (Left on Desktop, Bottom Bar on Mobile) -->
       <nav class="nav-rail" id="navRail" aria-label="Studio Tools">
         <button type="button" class="nav-tab active" data-tab="templates">
-          <span class="nav-ico">🎨</span>
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
           <span class="nav-lbl" data-i18n="tab_templates">Templates</span>
         </button>
         <button type="button" class="nav-tab" data-tab="text">
-          <span class="nav-ico">🔤</span>
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
           <span class="nav-lbl" data-i18n="tab_text">Text</span>
         </button>
-        <button type="button" class="nav-tab" data-tab="elements">
-          <span class="nav-ico">✨</span>
-          <span class="nav-lbl" data-i18n="tab_elements">Elements</span>
-        </button>
         <button type="button" class="nav-tab" data-tab="photos">
-          <span class="nav-ico">🖼️</span>
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
           <span class="nav-lbl" data-i18n="tab_photos">Photos</span>
         </button>
-        <button type="button" class="nav-tab" data-tab="draw">
-          <span class="nav-ico">🖌️</span>
-          <span class="nav-lbl" data-i18n="tab_brush">Brush</span>
+        <button type="button" class="nav-tab" data-tab="elements">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="nav-lbl" data-i18n="tab_elements">Elements</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="background">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" opacity="0.15"/><path d="M12 3v18"/></svg>
+          <span class="nav-lbl" data-i18n="tab_background">Background</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="layers">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+          <span class="nav-lbl" data-i18n="tab_layers">Layers</span>
         </button>
         <button type="button" class="nav-tab" data-tab="you">
           <span class="nav-ico-wrap">
-            <span class="nav-ico">👤</span>
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <span id="navAdminPendingDot" class="pending-dot hidden"></span>
           </span>
           <span class="nav-lbl" data-i18n="tab_you">You</span>
         </button>
       </nav>
 
-      <!-- Side Tool Drawer -->
+      <!-- Matte White Tool Drawer -->
       <aside class="tool-drawer" id="toolDrawer">
         <div class="drawer-mobile-handle">
           <span id="drawerTitle" data-i18n="tab_templates">Templates</span>
@@ -235,9 +233,7 @@
               <button type="button" class="chip" data-cat="social" data-i18n="cat_social">Social</button>
               <button type="button" class="chip" data-cat="education" data-i18n="cat_education">Education</button>
             </div>
-            <div class="subfolder-row" id="tplSubfolderTabs">
-              <!-- Populated strictly per active category -->
-            </div>
+            <div class="subfolder-row" id="tplSubfolderTabs"></div>
             <input type="search" id="tplSearchInput" class="input" placeholder="Search templates..." data-i18n-placeholder="search_templates" />
           </div>
           <div id="templateGrid" class="template-grid"></div>
@@ -252,10 +248,12 @@
               <button type="button" id="btnAddSubheading" class="btn btn-outline" data-i18n="add_subheading">+ Subheading</button>
               <button type="button" id="btnAddBody" class="btn btn-outline" data-i18n="add_body">+ Body Text</button>
             </div>
-            <button type="button" id="btnInsertBrandFooterText" class="btn btn-amber-soft btn-block">
-              <span>🏪</span> <span data-i18n="insert_brand_footer">1-Tap Insert Shop Brand Footer</span>
+            <button type="button" id="btnInsertBrandFooterText" class="btn btn-outline btn-block">
+              <span data-i18n="insert_brand_footer">1-Tap Insert Shop Brand Footer</span>
             </button>
           </div>
+
+          <hr class="panel-divider" />
 
           <div class="panel-group">
             <label class="field-label" data-i18n="edit_selected_text">Selected Text</label>
@@ -299,7 +297,7 @@
             </div>
           </div>
 
-          <!-- v4: Curved / Arc Text -->
+          <!-- Curved / Arc Text -->
           <div class="panel-group card-soft">
             <div class="toggle-row">
               <label class="field-label mb-0" data-i18n="curved_text">Curved / Arc Text</label>
@@ -315,14 +313,14 @@
             </div>
           </div>
 
-          <!-- v4: 1-Tap 3D Gold & Style Presets -->
+          <!-- 1-Tap 3D Gold & Style Presets -->
           <div class="panel-group">
             <label class="field-label" data-i18n="text_style_presets">Text Style Presets</label>
             <div class="preset-grid-2">
-              <button type="button" class="style-preset-btn preset-gold" data-text-preset="gold" data-i18n="preset_gold">✨ Gold Foil Glow</button>
-              <button type="button" class="style-preset-btn preset-3d" data-text-preset="extrude3d" data-i18n="preset_3d">🧊 3D Extruded</button>
-              <button type="button" class="style-preset-btn preset-neon" data-text-preset="neon" data-i18n="preset_neon">⚡ Neon Outline</button>
-              <button type="button" class="style-preset-btn preset-ribbon" data-text-preset="ribbon" data-i18n="preset_ribbon">🎀 Clean Ribbon</button>
+              <button type="button" class="style-preset-btn" data-text-preset="gold" data-i18n="preset_gold">Gold Foil Glow</button>
+              <button type="button" class="style-preset-btn" data-text-preset="extrude3d" data-i18n="preset_3d">3D Extruded</button>
+              <button type="button" class="style-preset-btn" data-text-preset="neon" data-i18n="preset_neon">Neon Outline</button>
+              <button type="button" class="style-preset-btn" data-text-preset="ribbon" data-i18n="preset_ribbon">Clean Ribbon</button>
               <button type="button" class="style-preset-btn" data-text-preset="none" data-i18n="preset_normal">Reset Normal</button>
             </div>
           </div>
@@ -338,17 +336,63 @@
           </div>
         </div>
 
-        <!-- TAB 3: ELEMENTS (Indian Borders/Stickers + QR Maker + Iconify + Shapes) -->
-        <div class="drawer-panel" id="panel-elements">
-          <!-- Sub-tabs inside Elements -->
-          <div class="subtab-bar">
-            <button type="button" class="subtab active" data-el-sub="indian" data-i18n="el_indian">🪔 Indian</button>
-            <button type="button" class="subtab" data-el-sub="qr" data-i18n="el_qr">📱 QR Code</button>
-            <button type="button" class="subtab" data-el-sub="iconify" data-i18n="el_icons">⭐ Icons</button>
-            <button type="button" class="subtab" data-el-sub="shapes" data-i18n="el_shapes">⬜ Shapes</button>
+        <!-- TAB 3: PHOTOS (Upload, Photo Frames, Magic Cutout BG Remover, Wikimedia) -->
+        <div class="drawer-panel" id="panel-photos">
+          <div class="panel-group">
+            <label class="btn btn-primary btn-block file-btn">
+              <span data-i18n="upload_photo">Upload Photo from Device</span>
+              <input type="file" id="photoUploadInput" accept="image/*" hidden />
+            </label>
           </div>
 
-          <!-- Sub-panel: Indian Decorative Borders & Festive Stickers (v4) -->
+          <!-- Photo Frames -->
+          <div class="panel-group card-soft">
+            <label class="field-label" data-i18n="photo_frames">Photo Frames (Select a photo first)</label>
+            <div class="frame-grid">
+              <button type="button" class="frame-btn" data-frame="none" data-i18n="frame_none">None</button>
+              <button type="button" class="frame-btn" data-frame="circle" data-i18n="frame_circle">Circle</button>
+              <button type="button" class="frame-btn" data-frame="heart" data-i18n="frame_heart">Heart</button>
+              <button type="button" class="frame-btn" data-frame="arch" data-i18n="frame_arch">Arch</button>
+              <button type="button" class="frame-btn" data-frame="rounded" data-i18n="frame_rounded">Rounded</button>
+            </div>
+          </div>
+
+          <!-- 1-Click Photo Background Remover (Magic Cutout) -->
+          <div class="panel-group card-soft">
+            <label class="field-label" data-i18n="bg_remover_title">Magic Cutout (Remove Background)</label>
+            <p class="muted-xs" data-i18n="bg_remover_desc">Removes plain/studio backgrounds locally in your browser. Zero API needed.</p>
+            <div class="slider-row">
+              <span data-i18n="tolerance">Tolerance</span>
+              <input type="range" id="bgRemoveTolerance" min="8" max="100" value="38" />
+              <span id="bgRemoveTolVal" class="val-pill">38</span>
+            </div>
+            <div class="btn-row-2">
+              <button type="button" id="btnRemovePhotoBg" class="btn btn-primary btn-sm" data-i18n="remove_bg_btn">Remove BG</button>
+              <button type="button" id="btnRestorePhotoBg" class="btn btn-outline btn-sm" data-i18n="restore_photo">Restore</button>
+            </div>
+          </div>
+
+          <!-- Wikimedia Commons Free Photos -->
+          <div class="panel-group">
+            <label class="field-label" data-i18n="wikimedia_photos">Free Wikimedia Photos</label>
+            <div class="search-row">
+              <input type="search" id="wikiSearchInput" class="input" placeholder="Search (Durga, Lotus, Taj Mahal...)" data-i18n-placeholder="search_photos" />
+              <button type="button" id="btnWikiSearch" class="btn btn-primary btn-sm" data-i18n="search">Go</button>
+            </div>
+            <div id="wikiPhotoGrid" class="photo-grid"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: ELEMENTS (Indian Borders/Stickers + QR Maker + Iconify + Shapes) -->
+        <div class="drawer-panel" id="panel-elements">
+          <div class="subtab-bar">
+            <button type="button" class="subtab active" data-el-sub="indian" data-i18n="el_indian">Indian</button>
+            <button type="button" class="subtab" data-el-sub="qr" data-i18n="el_qr">QR Code</button>
+            <button type="button" class="subtab" data-el-sub="iconify" data-i18n="el_icons">Icons</button>
+            <button type="button" class="subtab" data-el-sub="shapes" data-i18n="el_shapes">Shapes</button>
+          </div>
+
+          <!-- Sub-panel: Indian Decorative Borders & Festive Stickers -->
           <div class="el-subpanel active" id="elSub-indian">
             <div class="panel-group">
               <div class="color-pair-row">
@@ -361,12 +405,12 @@
                   <input type="color" id="stickerAccentColor" value="#b91c1c" />
                 </label>
               </div>
-              <p class="muted-xs" data-i18n="sticker_recolor_hint">Tap any border/sticker to add. Change colors to recolor selected sticker!</p>
+              <p class="muted-xs" data-i18n="sticker_recolor_hint">Tap any border/sticker to add. Change colors to recolor selected sticker.</p>
             </div>
             <div id="indianStickersGrid" class="sticker-grid"></div>
           </div>
 
-          <!-- Sub-panel: Built-in QR Code Generator (v4) -->
+          <!-- Sub-panel: Built-in QR Code Generator -->
           <div class="el-subpanel" id="elSub-qr">
             <div class="panel-group card-soft">
               <label class="field-label" data-i18n="qr_type">QR Code Purpose</label>
@@ -396,7 +440,7 @@
               <div class="color-pair-row">
                 <label class="mini-color">
                   <span data-i18n="qr_fg">QR Color</span>
-                  <input type="color" id="qrFgColor" value="#0f766e" />
+                  <input type="color" id="qrFgColor" value="#111827" />
                 </label>
                 <label class="mini-color">
                   <span data-i18n="qr_bg">Background</span>
@@ -411,7 +455,7 @@
             </div>
           </div>
 
-          <!-- Sub-panel: Iconify SVG Icons (v3) -->
+          <!-- Sub-panel: Iconify SVG Icons -->
           <div class="el-subpanel" id="elSub-iconify">
             <div class="panel-group">
               <div class="search-row">
@@ -419,88 +463,42 @@
                 <button type="button" id="btnIconifySearch" class="btn btn-primary btn-sm" data-i18n="search">Go</button>
               </div>
               <div class="color-picker-row">
-                <input type="color" id="iconifyColorPicker" value="#0f766e" />
+                <input type="color" id="iconifyColorPicker" value="#18181b" />
                 <span class="muted-sm" data-i18n="icon_color">Icon Color</span>
               </div>
             </div>
             <div id="iconifyGrid" class="icon-grid"></div>
           </div>
 
-          <!-- Sub-panel: Basic Shapes & Canvas BG -->
+          <!-- Sub-panel: Basic Shapes -->
           <div class="el-subpanel" id="elSub-shapes">
             <div class="panel-group">
               <label class="field-label" data-i18n="basic_shapes">Basic Shapes</label>
               <div class="btn-row-2">
-                <button type="button" class="btn btn-outline" data-add-shape="rect" data-i18n="shape_rect">▭ Rectangle</button>
-                <button type="button" class="btn btn-outline" data-add-shape="circle" data-i18n="shape_circle">⚪ Circle</button>
-                <button type="button" class="btn btn-outline" data-add-shape="pill" data-i18n="shape_pill">💊 Pill Badge</button>
-                <button type="button" class="btn btn-outline" data-add-shape="line" data-i18n="shape_line">➖ Divider Line</button>
+                <button type="button" class="btn btn-outline" data-add-shape="rect" data-i18n="shape_rect">Rectangle</button>
+                <button type="button" class="btn btn-outline" data-add-shape="circle" data-i18n="shape_circle">Circle</button>
+                <button type="button" class="btn btn-outline" data-add-shape="pill" data-i18n="shape_pill">Pill Badge</button>
+                <button type="button" class="btn btn-outline" data-add-shape="line" data-i18n="shape_line">Divider Line</button>
               </div>
               <div class="color-picker-row">
                 <input type="color" id="shapeColorPicker" value="#0f766e" />
                 <span class="muted-sm" data-i18n="shape_fill">Fill Color</span>
               </div>
             </div>
-            <div class="panel-group">
-              <label class="field-label" data-i18n="canvas_bg">Canvas Background</label>
-              <div id="bgSwatches" class="swatch-grid"></div>
-              <div class="color-picker-row">
-                <input type="color" id="canvasBgPicker" value="#fffdf7" />
-                <span class="muted-sm" data-i18n="bg_color">Background Color</span>
-              </div>
-            </div>
           </div>
         </div>
 
-        <!-- TAB 4: PHOTOS (Upload, Photo Frames, Magic Cutout BG Remover, Wikimedia) -->
-        <div class="drawer-panel" id="panel-photos">
-          <div class="panel-group">
-            <label class="btn btn-primary btn-block file-btn">
-              <span>📤</span> <span data-i18n="upload_photo">Upload Photo from Device</span>
-              <input type="file" id="photoUploadInput" accept="image/*" hidden />
-            </label>
-          </div>
-
-          <!-- Photo Frames (v3) -->
+        <!-- TAB 5: BACKGROUND & PATCH BRUSH -->
+        <div class="drawer-panel" id="panel-background">
           <div class="panel-group card-soft">
-            <label class="field-label" data-i18n="photo_frames">Photo Frames (Select a photo first)</label>
-            <div class="frame-grid">
-              <button type="button" class="frame-btn" data-frame="none" data-i18n="frame_none">⬜ None</button>
-              <button type="button" class="frame-btn" data-frame="circle" data-i18n="frame_circle">⚪ Circle</button>
-              <button type="button" class="frame-btn" data-frame="heart" data-i18n="frame_heart">❤️ Heart</button>
-              <button type="button" class="frame-btn" data-frame="arch" data-i18n="frame_arch">🏛️ Arch</button>
-              <button type="button" class="frame-btn" data-frame="rounded" data-i18n="frame_rounded">🔲 Rounded</button>
+            <label class="field-label" data-i18n="canvas_bg">Canvas Background</label>
+            <div id="bgSwatches" class="swatch-grid"></div>
+            <div class="color-picker-row">
+              <input type="color" id="canvasBgPicker" value="#ffffff" />
+              <span class="muted-sm" data-i18n="bg_color">Background Color</span>
             </div>
           </div>
 
-          <!-- v4: 1-Click Photo Background Remover (Magic Cutout) -->
-          <div class="panel-group card-soft highlight-teal">
-            <label class="field-label" data-i18n="bg_remover_title">🪄 Magic Cutout (Remove Background)</label>
-            <p class="muted-xs" data-i18n="bg_remover_desc">Removes plain/studio backgrounds locally in your browser. Zero API needed.</p>
-            <div class="slider-row">
-              <span data-i18n="tolerance">Tolerance</span>
-              <input type="range" id="bgRemoveTolerance" min="8" max="100" value="38" />
-              <span id="bgRemoveTolVal" class="val-pill">38</span>
-            </div>
-            <div class="btn-row-2">
-              <button type="button" id="btnRemovePhotoBg" class="btn btn-primary btn-sm" data-i18n="remove_bg_btn">Remove Background</button>
-              <button type="button" id="btnRestorePhotoBg" class="btn btn-outline btn-sm" data-i18n="restore_photo">Restore Original</button>
-            </div>
-          </div>
-
-          <!-- Wikimedia Commons Free Photos (v3) -->
-          <div class="panel-group">
-            <label class="field-label" data-i18n="wikimedia_photos">Free Wikimedia Photos</label>
-            <div class="search-row">
-              <input type="search" id="wikiSearchInput" class="input" placeholder="Search (Durga, Lotus, Taj Mahal...)" data-i18n-placeholder="search_photos" />
-              <button type="button" id="btnWikiSearch" class="btn btn-primary btn-sm" data-i18n="search">Go</button>
-            </div>
-            <div id="wikiPhotoGrid" class="photo-grid"></div>
-          </div>
-        </div>
-
-        <!-- TAB 5: COVER / PATCH BRUSH (v3) -->
-        <div class="drawer-panel" id="panel-draw">
           <div class="panel-group card-soft">
             <div class="toggle-row">
               <label class="field-label mb-0" data-i18n="patch_brush_mode">Cover / Patch Brush Mode</label>
@@ -524,13 +522,22 @@
           </div>
         </div>
 
-        <!-- TAB 6: YOU / PROFILE (v4 — Brand Kit, Language, My Designs, Share, Admin, PWA) -->
+        <!-- TAB 6: LAYERS (Live Canvas Layer Stack) -->
+        <div class="drawer-panel" id="panel-layers">
+          <div class="panel-group">
+            <label class="field-label" data-i18n="layers_title">Canvas Layers</label>
+            <p class="muted-xs" data-i18n="layers_hint">Tap a layer to select, reorder, or delete.</p>
+            <div id="layersList" class="layers-list"></div>
+          </div>
+        </div>
+
+        <!-- TAB 7: YOU / PROFILE (Brand Kit, Language, My Designs, Share, Admin, PWA) -->
         <div class="drawer-panel" id="panel-you">
           <!-- 1. User / Shop Brand Kit Card -->
-          <div class="panel-group card-soft brand-kit-card">
+          <div class="panel-group card-soft">
             <div class="card-head-row">
-              <h3 data-i18n="brand_kit_title">🏪 Shop / User Brand Kit</h3>
-              <span class="badge-amber">v4</span>
+              <h3 data-i18n="brand_kit_title">Shop / User Brand Kit</h3>
+              <span class="badge-matte">v4.1</span>
             </div>
             <div class="brand-logo-upload-row">
               <img id="brandLogoPreview" src="logo.png" alt="Shop Logo" class="brand-kit-thumb" onerror="this.src=window.CRAFTA_FALLBACK_LOGO" />
@@ -544,13 +551,13 @@
             <input type="text" id="brandShopAddress" class="input" placeholder="Shop Address / City" data-i18n-placeholder="shop_address_ph" />
             <div class="btn-row-2">
               <button type="button" id="btnSaveBrandKit" class="btn btn-primary btn-sm" data-i18n="save_brand_kit">Save Brand Kit</button>
-              <button type="button" id="btnInsertBrandFooter" class="btn btn-amber btn-sm" data-i18n="insert_footer_short">Insert Footer</button>
+              <button type="button" id="btnInsertBrandFooter" class="btn btn-outline btn-sm" data-i18n="insert_footer_short">Insert Footer</button>
             </div>
           </div>
 
           <!-- 2. 3-Language Switcher -->
           <div class="panel-group card-soft">
-            <label class="field-label" data-i18n="language_label">🌐 App Language</label>
+            <label class="field-label" data-i18n="language_label">App Language</label>
             <div class="lang-switcher-full">
               <button type="button" class="lang-btn active" data-lang="en">English (EN)</button>
               <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
@@ -561,54 +568,63 @@
           <!-- 3. My Designs & Community Share -->
           <div class="panel-group">
             <button type="button" id="btnOpenMyDesigns" class="btn btn-outline btn-block justify-start">
-              <span>📂</span> <span data-i18n="my_designs">My Designs</span>
+              <span data-i18n="my_designs">My Designs</span>
             </button>
             <button type="button" id="btnOpenCommunityShare" class="btn btn-outline btn-block justify-start">
-              <span>🤝</span> <span data-i18n="share_community">Share Design to Community (With Credit)</span>
+              <span data-i18n="share_community">Share Design to Community (With Credit)</span>
             </button>
           </div>
 
           <!-- 4. Admin Panel & PWA Install -->
           <div class="panel-group">
             <button type="button" id="btnOpenAdmin" class="btn btn-outline btn-block justify-start admin-btn-rel">
-              <span>🛡️</span> <span data-i18n="admin_panel">Admin Panel</span>
+              <span data-i18n="admin_panel">Admin Panel</span>
               <span id="adminPendingDot" class="pending-badge hidden">0</span>
             </button>
             <button type="button" id="btnInstallPwa" class="btn btn-primary btn-block justify-start">
-              <span>📲</span> <span data-i18n="install_app">Install Crafta App</span>
+              <span data-i18n="install_app">Install Crafta App</span>
             </button>
           </div>
 
-          <!-- 5. Compact Quick Start Guide & Crafta v4 Badge -->
+          <!-- 5. Compact Quick Start Guide & Crafta v4.1 Badge -->
           <div class="panel-group card-soft">
-            <h4 class="guide-title" data-i18n="quick_guide_title">⚡ Quick Start Guide</h4>
+            <h4 class="guide-title" data-i18n="quick_guide_title">Quick Start Guide</h4>
             <ol class="quick-guide-list">
               <li data-i18n="guide_1">Pick a template or blank size.</li>
-              <li data-i18n="guide_2">Tap text/stickers to move, resize, curve or apply 3D Gold.</li>
+              <li data-i18n="guide_2">Tap text or stickers to move, resize, curve or style.</li>
               <li data-i18n="guide_3">Save your Shop Brand Kit for 1-tap poster footers.</li>
-              <li data-i18n="guide_4">Tap Export for HD 2× PNG, PDF, or direct WhatsApp Share.</li>
+              <li data-i18n="guide_4">Tap Export for HD 2x PNG, PDF, or direct WhatsApp Share.</li>
             </ol>
             <div class="version-footer">
-              <span class="crafta-v4-badge">Crafta v4</span>
-              <span class="muted-xs" data-i18n="made_for_india">Complete Indian Design Studio</span>
+              <span class="crafta-v4-badge">Crafta v4.1</span>
+              <span class="muted-xs" data-i18n="made_for_india">Minimal Indian Design Studio</span>
             </div>
           </div>
         </div>
       </aside>
 
-      <!-- Main Canvas Stage -->
+      <!-- Main Calm Matte Canvas Stage -->
       <main class="canvas-stage-wrap" id="canvasStageWrap">
         <!-- Contextual Selection Bar (appears when an element is selected) -->
         <div class="selection-bar hidden" id="selectionBar">
-          <button type="button" id="btnSelLayerUp" class="sel-btn" title="Bring Forward">⬆️</button>
-          <button type="button" id="btnSelLayerDown" class="sel-btn" title="Send Backward">⬇️</button>
-          <button type="button" id="btnSelDuplicate" class="sel-btn" title="Duplicate">📄</button>
-          <button type="button" id="btnSelCenter" class="sel-btn" title="Center">🎯</button>
+          <button type="button" id="btnSelLayerUp" class="sel-btn" title="Bring Forward" aria-label="Bring Forward">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </button>
+          <button type="button" id="btnSelLayerDown" class="sel-btn" title="Send Backward" aria-label="Send Backward">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </button>
+          <button type="button" id="btnSelDuplicate" class="sel-btn" title="Duplicate" aria-label="Duplicate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button type="button" id="btnSelCenter" class="sel-btn" title="Center" aria-label="Center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+          </button>
           <div class="sel-opacity-wrap" title="Opacity">
-            <span>💧</span>
             <input type="range" id="selOpacityRange" min="10" max="100" value="100" />
           </div>
-          <button type="button" id="btnSelDelete" class="sel-btn sel-danger" title="Delete">🗑️</button>
+          <button type="button" id="btnSelDelete" class="sel-btn sel-danger" title="Delete" aria-label="Delete">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          </button>
         </div>
 
         <!-- Interactive Canvas Viewport -->
@@ -622,10 +638,10 @@
             <div id="pagePills" class="page-pills"></div>
             <button type="button" id="btnAddPage" class="btn-mini" title="Add Page">+ <span data-i18n="page">Page</span></button>
             <button type="button" id="btnDupPage" class="btn-mini" title="Duplicate Page">⧉</button>
-            <button type="button" id="btnDelPage" class="btn-mini" title="Delete Page">🗑️</button>
+            <button type="button" id="btnDelPage" class="btn-mini btn-mini-danger" title="Delete Page">✕</button>
           </div>
           <div class="stage-right-tools">
-            <button type="button" id="btnStageBrandFooter" class="btn-mini btn-mini-amber" title="Insert Shop Brand Footer">🏪 <span data-i18n="brand_footer_btn">Brand Footer</span></button>
+            <button type="button" id="btnStageBrandFooter" class="btn-mini" title="Insert Shop Brand Footer"><span data-i18n="brand_footer_btn">Brand Footer</span></button>
             <button type="button" id="btnZoomOut" class="btn-mini">−</button>
             <span id="zoomLabel" class="zoom-label">100%</span>
             <button type="button" id="btnZoomIn" class="btn-mini">+</button>
@@ -639,7 +655,7 @@
        3. MODALS (Export + WhatsApp Share, Size, My Designs, Community, Admin)
        ========================================================= -->
 
-  <!-- Export Modal (HD 2x PNG/JPG, Multi-Page jsPDF, Direct WhatsApp Share) -->
+  <!-- Export Modal -->
   <div id="exportModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -647,9 +663,8 @@
         <button type="button" class="icon-btn-sm modal-close" data-close-modal="exportModal">✕</button>
       </div>
       <div class="modal-body">
-        <!-- Prominent Direct WhatsApp / Mobile Share (v4) -->
-        <button type="button" id="btnShareWhatsApp" class="btn btn-whatsapp btn-lg btn-block">
-          <span>💬</span> <span data-i18n="share_whatsapp">Share to WhatsApp / Phone</span>
+        <button type="button" id="btnShareWhatsApp" class="btn btn-accent btn-lg btn-block">
+          <span data-i18n="share_whatsapp">Share to WhatsApp / Phone</span>
         </button>
         <p class="muted-xs text-center" data-i18n="share_whatsapp_hint">Uses native mobile share sheet, or downloads PNG + opens WhatsApp.</p>
 
@@ -657,13 +672,13 @@
 
         <div class="export-grid">
           <button type="button" id="btnExportPng2x" class="btn btn-primary btn-block">
-            <span>🖼️</span> <span data-i18n="export_png_2x">Download HD 2× PNG</span>
+            <span data-i18n="export_png_2x">Download HD 2x PNG</span>
           </button>
           <button type="button" id="btnExportJpg2x" class="btn btn-outline btn-block">
-            <span>📷</span> <span data-i18n="export_jpg_2x">Download HD 2× JPG</span>
+            <span data-i18n="export_jpg_2x">Download HD 2x JPG</span>
           </button>
-          <button type="button" id="btnExportPdf" class="btn btn-amber btn-block">
-            <span>📑</span> <span data-i18n="export_pdf">Download Multi-Page PDF</span>
+          <button type="button" id="btnExportPdf" class="btn btn-outline btn-block">
+            <span data-i18n="export_pdf">Download Multi-Page PDF</span>
           </button>
         </div>
       </div>
@@ -679,12 +694,12 @@
       </div>
       <div class="modal-body">
         <div class="size-preset-list">
-          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1080,1080"><span data-i18n="size_instagram">Instagram Post</span><span>1080×1080</span></button>
-          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1080,1520"><span data-i18n="size_wedding">Wedding Card</span><span>1080×1520</span></button>
-          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1280,720"><span data-i18n="size_youtube">YouTube Thumbnail</span><span>1280×720</span></button>
-          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1240,1754"><span data-i18n="size_project">Project Front Page (A4)</span><span>1240×1754</span></button>
-          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1050,600"><span data-i18n="size_visiting">Visiting Card</span><span>1050×600</span></button>
-          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1080,1920"><span data-i18n="size_status">WhatsApp / Reel Status</span><span>1080×1920</span></button>
+          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1080,1080"><span data-i18n="size_instagram">Instagram Post</span><span class="muted-xs">1080×1080</span></button>
+          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1080,1520"><span data-i18n="size_wedding">Wedding Card</span><span class="muted-xs">1080×1520</span></button>
+          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1280,720"><span data-i18n="size_youtube">YouTube Thumbnail</span><span class="muted-xs">1280×720</span></button>
+          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1240,1754"><span data-i18n="size_project">Project Front Page (A4)</span><span class="muted-xs">1240×1754</span></button>
+          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1050,600"><span data-i18n="size_visiting">Visiting Card</span><span class="muted-xs">1050×600</span></button>
+          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1080,1920"><span data-i18n="size_status">WhatsApp / Reel Status</span><span class="muted-xs">1080×1920</span></button>
         </div>
         <div class="custom-size-row">
           <input type="number" id="customW" class="input" value="1080" min="300" max="3000" />
@@ -740,13 +755,13 @@
   <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card modal-lg">
       <div class="modal-head">
-        <h3>🛡️ <span data-i18n="admin_panel">Admin Panel</span></h3>
+        <h3 data-i18n="admin_panel">Admin Panel</h3>
         <button type="button" class="icon-btn-sm modal-close" data-close-modal="adminModal">✕</button>
       </div>
       <div class="modal-body">
         <!-- PIN Lock View -->
         <div id="adminPinView" class="admin-pin-box">
-          <p data-i18n="enter_admin_pin">Enter Admin PIN (default: 1234)</p>
+          <p class="muted-sm" data-i18n="enter_admin_pin">Enter Admin PIN (default: 1234)</p>
           <input type="password" id="adminPinInput" class="input pin-input" maxlength="8" placeholder="••••" />
           <button type="button" id="btnUnlockAdmin" class="btn btn-primary" data-i18n="unlock">Unlock</button>
         </div>
@@ -754,14 +769,14 @@
         <!-- Unlocked Admin Dashboard -->
         <div id="adminDashboardView" class="hidden">
           <div class="admin-section">
-            <h4 data-i18n="pending_approvals">Pending Community Templates</h4>
+            <h4 class="field-label" data-i18n="pending_approvals">Pending Community Templates</h4>
             <div id="adminPendingList" class="pending-list"></div>
           </div>
 
           <hr class="divider" />
 
           <div class="admin-section">
-            <h4 data-i18n="bulk_uploader_title">🚀 Bulk Multi-Image Firebase / Studio Uploader</h4>
+            <h4 class="field-label" data-i18n="bulk_uploader_title">Bulk Multi-Image Firebase / Studio Uploader</h4>
             <p class="muted-xs" data-i18n="bulk_uploader_desc">Upload multiple template images at once to Firebase Storage/Firestore (or save directly to local Studio library).</p>
             <div class="btn-row-2">
               <select id="bulkCatSelect" class="input">
@@ -775,11 +790,11 @@
             <input type="text" id="bulkTitlePrefix" class="input" placeholder="Title prefix (e.g. Durga Puja Poster)" />
             <input type="text" id="firebaseEndpointInput" class="input" placeholder="Optional Firebase Realtime DB / REST URL (leave blank for local)" />
             <label class="btn btn-outline btn-block file-btn">
-              <span>📁</span> <span data-i18n="select_bulk_images">Select Multiple Images</span>
+              <span data-i18n="select_bulk_images">Select Multiple Images</span>
               <input type="file" id="bulkImageFiles" accept="image/*" multiple hidden />
             </label>
             <div id="bulkUploadStatus" class="muted-xs"></div>
-            <button type="button" id="btnStartBulkUpload" class="btn btn-amber btn-block" data-i18n="start_bulk_upload">Upload All to Templates</button>
+            <button type="button" id="btnStartBulkUpload" class="btn btn-primary btn-block" data-i18n="start_bulk_upload">Upload All to Templates</button>
           </div>
         </div>
       </div>

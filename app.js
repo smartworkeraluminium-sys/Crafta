@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Crafta v4 — Complete Indian Design Studio
+   Crafta v4.1 — Minimal Indian Design Studio
    Zero-dependency HTML5 Canvas 2D Engine + Pure-JS QR + Magic Cutout + PWA
    ========================================================================== */
 (function () {
@@ -11,7 +11,7 @@
     encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
         '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>' +
+        '<stop offset="0%" stop-color="#18181b"/><stop offset="100%" stop-color="#0f766e"/></linearGradient></defs>' +
         '<rect width="120" height="120" rx="26" fill="url(#g)"/>' +
         '<text x="60" y="78" text-anchor="middle" font-family="Georgia,serif" font-weight="800" font-size="64" fill="#fff">C</text>' +
       '</svg>'
@@ -22,6 +22,20 @@
   // =========================================================================
   const I18N = {
     en: {
+      create_short: 'Create',
+      q_wedding: 'Wedding',
+      q_menu: 'Menu Card',
+      q_instagram: 'Instagram',
+      q_facebook: 'Facebook',
+      q_youtube: 'YouTube',
+      q_business: 'Business',
+      q_frontpage: 'Front Page',
+      q_blank: 'Blank',
+      view_all_editor: 'Open in Studio →',
+      tab_background: 'Background',
+      tab_layers: 'Layers',
+      layers_title: 'Canvas Layers',
+      layers_hint: 'Tap a layer to select, reorder, or delete.',
       create_blank: 'Create Blank',
       hero_tag: 'Complete Indian Design Studio',
       hero_title: 'Design Stunning Posters, Cards & Ads in Minutes',
@@ -160,6 +174,20 @@
       start_bulk_upload: 'Upload All to Templates'
     },
     bn: {
+      create_short: 'তৈরি করুন',
+      q_wedding: 'বিবাহ',
+      q_menu: 'মেনু কার্ড',
+      q_instagram: 'Instagram',
+      q_facebook: 'Facebook',
+      q_youtube: 'YouTube',
+      q_business: 'ব্যবসা',
+      q_frontpage: 'ফ্রন্ট পেজ',
+      q_blank: 'খালি',
+      view_all_editor: 'স্টুডিওতে খুলুন →',
+      tab_background: 'ব্যাকগ্রাউন্ড',
+      tab_layers: 'লেয়ার',
+      layers_title: 'ক্যানভাস লেয়ার',
+      layers_hint: 'সিলেক্ট, ওপরে/নিচে বা ডিলিট করতে লেয়ারে ট্যাপ করুন।',
       create_blank: 'নতুন ডিজাইন',
       hero_tag: 'সম্পূর্ণ ভারতীয় ডিজাইন স্টুডিও',
       hero_title: 'মিনিটেই তৈরি করুন পোস্টার, কার্ড ও বিজ্ঞাপন',
@@ -298,6 +326,20 @@
       start_bulk_upload: 'সব ছবি টেমপ্লেটে আপলোড করুন'
     },
     hi: {
+      create_short: 'बनाएं',
+      q_wedding: 'शादी',
+      q_menu: 'मेनू कार्ड',
+      q_instagram: 'Instagram',
+      q_facebook: 'Facebook',
+      q_youtube: 'YouTube',
+      q_business: 'बिज़नेस',
+      q_frontpage: 'फ्रंट पेज',
+      q_blank: 'खाली',
+      view_all_editor: 'स्टूडियो में खोलें →',
+      tab_background: 'बैकग्राउंड',
+      tab_layers: 'लेयर्स',
+      layers_title: 'कैनवास लेयर्स',
+      layers_hint: 'चुनने, क्रम बदलने या हटाने के लिए लेयर पर टैप करें।',
       create_blank: 'नया डिज़ाइन',
       hero_tag: 'संपूर्ण भारतीय डिज़ाइन स्टूडियो',
       hero_title: 'मिनटों में बनाएं पोस्टर, कार्ड और विज्ञापन',
@@ -807,6 +849,7 @@
     brushSize: 24,
     brushColor: '#ffffff',
     activeCat: 'festivals',
+    homeActiveCat: 'festivals',
     activeSub: 'All',
     tplPageCount: 1,
     tplPageSize: 8,
@@ -1055,7 +1098,7 @@
 
   function setupPwaManifest() {
     const manifest = {
-      name: 'Crafta v4 — Complete Indian Design Studio',
+      name: 'Crafta v4.1 — Minimal Indian Design Studio',
       short_name: 'Crafta',
       start_url: './index.html',
       display: 'standalone',
@@ -1652,9 +1695,77 @@
     }
   }
 
+  function renderLayersList() {
+    const listEl = $('layersList');
+    if (!listEl) return;
+    const p = currentPage();
+    listEl.innerHTML = '';
+    if (!p || !p.elements.length) {
+      listEl.innerHTML = '<p class="muted-xs" style="padding:12px 0;">No layers yet. Add text, photos, or elements.</p>';
+      return;
+    }
+    // Render top-most layer first
+    for (let i = p.elements.length - 1; i >= 0; i--) {
+      const el = p.elements[i];
+      const row = document.createElement('div');
+      row.className = 'layer-row' + (el.id === state.selectedId ? ' active' : '');
+      const label =
+        el.type === 'text'
+          ? (el.text || 'Text').slice(0, 24)
+          : el.type === 'sticker'
+          ? (el.stickerId || 'Sticker').replaceAll('_', ' ')
+          : el.type === 'qr'
+          ? 'QR Code'
+          : el.type === 'shape'
+          ? `Shape (${el.shape || 'rect'})`
+          : 'Photo';
+      row.innerHTML = `
+        <span class="layer-name">${label}</span>
+        <span class="layer-type-tag">${el.type}</span>
+        <div class="layer-actions">
+          <button type="button" class="icon-btn-sm" data-lyr-up="${i}" title="Move Up">↑</button>
+          <button type="button" class="icon-btn-sm" data-lyr-down="${i}" title="Move Down">↓</button>
+          <button type="button" class="icon-btn-sm layer-del-btn" data-lyr-del="${el.id}" title="Delete">✕</button>
+        </div>`;
+      row.addEventListener('click', () => {
+        state.selectedId = el.id;
+        syncSelectionUI();
+        renderCanvas();
+      });
+      row.querySelector('[data-lyr-up]').addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (i < p.elements.length - 1) {
+          [p.elements[i], p.elements[i + 1]] = [p.elements[i + 1], p.elements[i]];
+          pushHistory();
+          renderLayersList();
+          renderCanvas();
+        }
+      });
+      row.querySelector('[data-lyr-down]').addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        if (i > 0) {
+          [p.elements[i], p.elements[i - 1]] = [p.elements[i - 1], p.elements[i]];
+          pushHistory();
+          renderLayersList();
+          renderCanvas();
+        }
+      });
+      row.querySelector('[data-lyr-del]').addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        p.elements = p.elements.filter((item) => item.id !== el.id);
+        if (state.selectedId === el.id) state.selectedId = null;
+        pushHistory();
+        syncSelectionUI();
+        renderCanvas();
+      });
+      listEl.appendChild(row);
+    }
+  }
+
   function syncSelectionUI() {
     const sel = selectedElement();
     const bar = $('selectionBar');
+    renderLayersList();
     if (!sel) {
       bar.classList.add('hidden');
       return;
@@ -2052,7 +2163,7 @@
       const emptyCard = document.createElement('div');
       emptyCard.className = 'strip-card';
       emptyCard.innerHTML = `
-        <div class="strip-thumb" style="font-size:28px;color:#0f766e;">✨</div>
+        <div class="strip-thumb" style="font-size:22px;color:#6b7280;">+</div>
         <div class="strip-info">
           <div class="strip-title">Start New Design</div>
           <div class="strip-meta">1080×1080</div>
@@ -2074,19 +2185,24 @@
       });
     }
 
-    // Featured Starter Templates
+    // Category-Filtered Home Template Preview Cards (v4.1)
     const featStrip = $('homeFeaturedStrip');
     featStrip.innerHTML = '';
-    state.templates.slice(0, 8).forEach((t) => {
+    const catTemplates = state.templates.filter((t) => t.cat === state.homeActiveCat);
+    const listToShow = catTemplates.length ? catTemplates : state.templates.slice(0, 8);
+    listToShow.forEach((t) => {
       const card = document.createElement('div');
-      card.className = 'strip-card';
+      card.className = 'home-tpl-card';
       const thumb = t.bgImage
-        ? `<img class="strip-thumb" src="${t.bgImage}" alt="${t.title}" />`
-        : `<div class="strip-thumb" style="background:${t.bg};color:${t.accent || '#fff'};padding:10px;text-align:center;font-weight:700;font-size:13px;">${t.title}</div>`;
+        ? `<div class="home-tpl-thumb" style="padding:0;"><img src="${t.bgImage}" alt="${t.title}" loading="lazy" /></div>`
+        : `<div class="home-tpl-thumb" style="background:${t.bg};color:${t.accent || '#ffffff'};">
+             <strong style="font-size:13.5px;line-height:1.3;">${t.title}</strong>
+             <span style="font-size:10px;opacity:0.8;margin-top:6px;">${t.w}×${t.h}</span>
+           </div>`;
       card.innerHTML = `${thumb}
-        <div class="strip-info">
-          <div class="strip-title">${t.title}</div>
-          <div class="strip-meta">${t.sub}</div>
+        <div class="home-tpl-meta">
+          <div class="home-tpl-title">${t.title}</div>
+          <div class="home-tpl-sub">${t.sub}</div>
         </div>`;
       card.addEventListener('click', () => applyTemplate(t));
       featStrip.appendChild(card);
@@ -2283,7 +2399,7 @@
         await navigator.share({
           files: [pngFile],
           title: 'Crafta Design',
-          text: 'Created with Crafta v4 — Complete Indian Design Studio'
+          text: 'Created with Crafta v4.1 — Minimal Indian Design Studio'
         });
         showToast('Shared successfully!');
         return;
@@ -2572,6 +2688,7 @@
     });
     const activeTabBtn = document.querySelector(`.nav-tab[data-tab="${tabName}"] .nav-lbl`);
     if (activeTabBtn) $('drawerTitle').textContent = activeTabBtn.textContent;
+    if (tabName === 'layers') renderLayersList();
     if (window.innerWidth <= 820) openMobileDrawer();
   }
 
@@ -2693,6 +2810,30 @@
         renderSubfolderTabs();
         renderTemplateGrid();
       });
+    });
+
+    // Home Category Flat Pill Tabs (v4.1)
+    document.querySelectorAll('[data-home-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.homeActiveCat = btn.getAttribute('data-home-cat');
+        document.querySelectorAll('[data-home-cat]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderHomeStrips();
+      });
+    });
+
+    $('btnHomeBrowseCategory').addEventListener('click', () => {
+      const cat = state.homeActiveCat || 'festivals';
+      state.activeCat = cat;
+      state.activeSub = 'All';
+      state.tplPageCount = 1;
+      openEditor();
+      switchTab('templates');
+      document.querySelectorAll('#tplCategoryTabs .chip').forEach((c) => {
+        c.classList.toggle('active', c.getAttribute('data-cat') === cat);
+      });
+      renderSubfolderTabs();
+      renderTemplateGrid();
     });
 
     // Topbar
