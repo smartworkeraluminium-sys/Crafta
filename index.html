@@ -2,875 +2,784 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Crafta v3 — Indian Graphic Design Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Crafta" />
+  <title>Crafta v4 — Complete Indian Design Studio</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="manifest" id="pwaManifestLink" href="" />
+
+  <!-- Google Fonts: English, Bengali & Hindi Handwriting + Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Atma:wght@400;600;700&family=Caveat:wght@500;700&family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@500;700&family=Galada&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600;700&family=Kalam:wght@400;700&family=Mina:wght@400;700&family=Montserrat:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Rozha+One&family=Tiro+Bangla:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Atma:wght@500;700&family=Dancing+Script:wght@600;700&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Kalam:wght@400;700&family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Pacifico&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700&family=Rozha+One&family=Tiro+Bangla&display=swap" rel="stylesheet" />
+
+  <!-- jsPDF for Multi-Page HD PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
   <link rel="stylesheet" href="style.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
-  <!-- Top App Bar -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <div class="brand" title="Crafta v3 Studio">
-        <img src="logo.png" alt="Crafta" class="brand-logo-img" id="brandLogoImg"
-          onerror="this.style.display='none';document.getElementById('brandLogoFallback').style.display='block';" />
-        <svg class="brand-icon" id="brandLogoFallback" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="display:none;">
-          <rect width="36" height="36" rx="9" fill="#0f766e"/>
-          <path d="M24 12.5C22.4 10.8 20.1 9.8 17.6 9.8C13.2 9.8 9.8 13.3 9.8 17.8C9.8 22.3 13.2 25.8 17.6 25.8C20.2 25.8 22.5 24.6 24 22.7" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
-          <circle cx="24.8" cy="17.8" r="2.6" fill="#d97706"/>
-        </svg>
-        <div class="brand-text">
+  <!-- =========================================================
+       1. WELCOMING HOME SCREEN DASHBOARD (v4)
+       ========================================================= -->
+  <div id="homeView" class="home-view">
+    <header class="home-header">
+      <div class="home-brand">
+        <img src="logo.png" alt="Crafta Logo" class="brand-logo" onerror="this.src=window.CRAFTA_FALLBACK_LOGO" />
+        <div class="home-brand-text">
           <span class="brand-name">Crafta</span>
-          <span class="brand-badge">v3</span>
+          <span class="brand-badge">v4</span>
         </div>
       </div>
-
-      <div class="topbar-divider"></div>
-
-      <div class="history-group">
-        <button class="icon-btn" id="btnUndo" type="button" data-i18n-title="undo" title="Undo" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
-        </button>
-        <button class="icon-btn" id="btnRedo" type="button" data-i18n-title="redo" title="Redo" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
-        </button>
-      </div>
-
-      <button class="pill-btn" id="btnCanvasSize" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h18"/></svg>
-        <span id="currentSizeLabel">1080 × 1080</span>
-      </button>
-    </div>
-
-    <div class="topbar-right">
-      <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language">
-        <button type="button" class="lang-btn active" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
-        <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
-      </div>
-
-      <button class="btn btn-accent" id="btnShareDesign" type="button" data-i18n-title="shareDesign" title="Share Design">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-        <span data-i18n="shareDesign">Share Design</span>
-      </button>
-
-      <button class="btn btn-outline" id="btnMyDesigns" type="button" data-i18n-title="myDesigns" title="My Designs">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-        <span data-i18n="myDesigns">My Designs</span>
-      </button>
-
-      <button class="icon-btn admin-trigger" id="btnAdminPanel" type="button" data-i18n-title="adminPanel" title="Admin Panel">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span class="pending-dot hidden" id="adminPendingDot"></span>
-      </button>
-
-      <button class="btn btn-export" id="btnExport" type="button" data-i18n-title="export" title="Export">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span data-i18n="export">Export</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Main App Shell -->
-  <div class="app-shell">
-    <!-- Left Sidebar (Desktop) / Bottom Toolbar (Mobile) -->
-    <nav class="tool-nav" aria-label="Design Tools">
-      <button type="button" class="nav-tool-btn active" data-panel="templates">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-        <span data-i18n="templates">Templates</span>
-      </button>
-      <button type="button" class="nav-tool-btn" data-panel="text">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
-        <span data-i18n="text">Text</span>
-      </button>
-      <button type="button" class="nav-tool-btn" data-panel="photos">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        <span data-i18n="photos">Photos</span>
-      </button>
-      <button type="button" class="nav-tool-btn" data-panel="elements">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        <span data-i18n="elements">Elements</span>
-      </button>
-      <button type="button" class="nav-tool-btn" data-panel="background">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-        <span data-i18n="background">Background</span>
-      </button>
-      <button type="button" class="nav-tool-btn" data-panel="layers">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-        <span data-i18n="layers">Layers</span>
-      </button>
-    </nav>
-
-    <!-- Tool Drawer Panel -->
-    <aside class="tool-drawer open" id="toolDrawer">
-      <div class="drawer-header">
-        <h2 class="drawer-title" id="drawerTitle" data-i18n="templates">Templates</h2>
-        <button type="button" class="icon-btn" id="btnCloseDrawer" data-i18n-title="closePanel" aria-label="Close panel">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <div class="home-header-actions">
+        <div class="lang-pill-mini" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        </div>
+        <button type="button" id="btnHomeOpenEditor" class="btn btn-primary btn-sm">
+          <span>+</span> <span data-i18n="create_blank">Create Blank</span>
         </button>
       </div>
+    </header>
 
-      <div class="drawer-body">
-        <!-- 1. Templates Panel (Strict 4 Main Categories -> Sub-Folders -> Paginated Lazy Gallery) -->
-        <section class="tool-panel active" id="panel-templates">
-          <div class="cat-tabs" id="templateCatTabs"></div>
-          <div class="subfolder-grid" id="templateSubfolders"></div>
-          <div class="active-folder-bar" id="activeFolderBar"></div>
-          <div class="templates-grid" id="templatesGrid"></div>
-          <button type="button" class="btn btn-outline btn-block btn-sm hidden" id="btnLoadMoreTemplates" style="margin-top:10px;"></button>
-        </section>
-
-        <!-- 2. Text Panel (Handwriting / Calligraphy Fonts + 1-Tap Writing Color Swatch Strip) -->
-        <section class="tool-panel" id="panel-text">
-          <div class="stack-buttons">
-            <button type="button" class="btn btn-primary btn-block" id="btnAddHeading" data-i18n="addHeading">Add Heading</button>
-            <button type="button" class="btn btn-outline btn-block" id="btnAddSubheading" data-i18n="addSubheading">Add Subheading</button>
-            <button type="button" class="btn btn-outline btn-block" id="btnAddBody" data-i18n="addBody">Add Body Text</button>
+    <main class="home-main">
+      <!-- Hero Banner -->
+      <section class="home-hero">
+        <div class="hero-content">
+          <div class="hero-logo-wrap">
+            <img src="logo.png" alt="Crafta" class="hero-logo" onerror="this.src=window.CRAFTA_FALLBACK_LOGO" />
+            <span class="hero-tag" data-i18n="hero_tag">Complete Indian Design Studio</span>
           </div>
-
-          <div class="panel-section">
-            <h3 class="section-label" data-i18n="textStyling">Text Styling</h3>
-
-            <div class="field-group">
-              <label for="textFontSelect" data-i18n="fontFamily">Font Family</label>
-              <select id="textFontSelect" class="form-control"></select>
-            </div>
-
-            <div class="field-group">
-              <label data-i18n="writingColors">Writing Color Palette</label>
-              <div class="writing-swatches" id="textColorSwatches"></div>
-            </div>
-
-            <div class="field-row">
-              <div class="field-group flex-1">
-                <label for="textSizeInput" data-i18n="fontSize">Size</label>
-                <input type="number" id="textSizeInput" class="form-control" min="8" max="400" value="48" />
-              </div>
-              <div class="field-group">
-                <label for="textColorInput" data-i18n="color">Color</label>
-                <input type="color" id="textColorInput" class="color-input" value="#0f172a" />
-              </div>
-            </div>
-
-            <div class="btn-group-row">
-              <button type="button" class="toggle-btn" id="btnTextBold" data-i18n-title="bold" title="Bold"><strong>B</strong></button>
-              <button type="button" class="toggle-btn" id="btnTextItalic" data-i18n-title="italic" title="Italic"><em>I</em></button>
-              <button type="button" class="toggle-btn" id="btnTextUnderline" data-i18n-title="underline" title="Underline"><u>U</u></button>
-              <span class="mini-divider"></span>
-              <button type="button" class="toggle-btn" id="btnAlignLeft" data-i18n-title="alignLeft" title="Align Left">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
-              </button>
-              <button type="button" class="toggle-btn" id="btnAlignCenter" data-i18n-title="alignCenter" title="Align Center">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="10" x2="6" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="18" y1="18" x2="6" y2="18"/></svg>
-              </button>
-              <button type="button" class="toggle-btn" id="btnAlignRight" data-i18n-title="alignRight" title="Align Right">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/></svg>
-              </button>
-            </div>
-
-            <div class="field-group">
-              <div class="range-header">
-                <label for="textCharSpacing" data-i18n="letterSpacing">Letter Spacing</label>
-                <span id="textCharSpacingVal">0</span>
-              </div>
-              <input type="range" id="textCharSpacing" min="-100" max="400" step="10" value="0" />
-            </div>
-
-            <div class="field-group">
-              <div class="range-header">
-                <label for="textLineHeight" data-i18n="lineSpacing">Line Spacing</label>
-                <span id="textLineHeightVal">1.20</span>
-              </div>
-              <input type="range" id="textLineHeight" min="0.7" max="2.5" step="0.05" value="1.2" />
-            </div>
-
-            <div class="field-row">
-              <div class="field-group">
-                <label for="textStrokeColor" data-i18n="outlineColor">Outline</label>
-                <input type="color" id="textStrokeColor" class="color-input" value="#ffffff" />
-              </div>
-              <div class="field-group flex-1">
-                <div class="range-header">
-                  <label for="textStrokeWidth" data-i18n="outlineWidth">Outline Width</label>
-                  <span id="textStrokeWidthVal">0</span>
-                </div>
-                <input type="range" id="textStrokeWidth" min="0" max="15" step="0.5" value="0" />
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label class="checkbox-row">
-                <input type="checkbox" id="textShadowToggle" />
-                <span data-i18n="dropShadow">Drop Shadow</span>
-              </label>
-            </div>
-
-            <div class="field-row">
-              <div class="field-group">
-                <label for="textShadowColor" data-i18n="shadowColor">Shadow</label>
-                <input type="color" id="textShadowColor" class="color-input" value="#0f172a" />
-              </div>
-              <div class="field-group flex-1">
-                <div class="range-header">
-                  <label for="textShadowBlur" data-i18n="shadowBlur">Blur</label>
-                  <span id="textShadowBlurVal">8</span>
-                </div>
-                <input type="range" id="textShadowBlur" min="0" max="40" step="1" value="8" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 3. Photos Panel (Upload & Edit + Free Stock Photos + Cover/Patch Brush + Frame Photo Controls) -->
-        <section class="tool-panel" id="panel-photos">
-          <div class="sub-tabs">
-            <button type="button" class="sub-tab active" data-photo-tab="upload" data-i18n="uploadAndEdit">Upload &amp; Edit</button>
-            <button type="button" class="sub-tab" data-photo-tab="stock" data-i18n="freePhotos">Free Photos</button>
-          </div>
-
-          <input type="file" id="framePhotoInput" accept="image/*" hidden />
-
-          <div class="sub-tab-pane active" id="photoPaneUpload">
-            <input type="file" id="photoFileInput" accept="image/*" hidden />
-            <button type="button" class="btn btn-primary btn-block" id="btnUploadPhoto">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              <span data-i18n="uploadPhoto">Upload Photo</span>
+          <h1 class="hero-title" data-i18n="hero_title">Design Stunning Posters, Cards &amp; Ads in Minutes</h1>
+          <p class="hero-subtitle" data-i18n="hero_subtitle">Festivals, Business Offers, Wedding Cards, YouTube Thumbnails &amp; School Projects — with Bengali, Hindi &amp; English fonts.</p>
+          <div class="hero-cta-row">
+            <button type="button" id="btnCreateBlank" class="btn btn-amber btn-lg">
+              <span>✨</span> <span data-i18n="create_blank_design">+ Create Blank Design</span>
             </button>
-
-            <!-- Photo Frame Selected Controls -->
-            <div class="panel-section frame-box hidden" id="frameEditSection">
-              <h3 class="section-label" data-i18n="photoFrameControls">Photo Frame Controls</h3>
-              <button type="button" class="btn btn-accent btn-block btn-sm" id="btnReplaceFramePhoto" data-i18n="insertReplacePhoto">Insert / Replace Photo</button>
-              <div class="field-group" style="margin-top:10px;">
-                <div class="range-header">
-                  <label for="frameZoomRange" data-i18n="photoZoom">Photo Zoom</label>
-                  <span id="frameZoomVal">100%</span>
-                </div>
-                <input type="range" id="frameZoomRange" min="1" max="3" step="0.05" value="1" />
-              </div>
-              <div class="field-group">
-                <div class="range-header">
-                  <label for="framePanX" data-i18n="panHorizontal">Pan Left / Right</label>
-                  <span id="framePanXVal">0</span>
-                </div>
-                <input type="range" id="framePanX" min="-100" max="100" step="2" value="0" />
-              </div>
-              <div class="field-group">
-                <div class="range-header">
-                  <label for="framePanY" data-i18n="panVertical">Pan Up / Down</label>
-                  <span id="framePanYVal">0</span>
-                </div>
-                <input type="range" id="framePanY" min="-100" max="100" step="2" value="0" />
-              </div>
-            </div>
-
-            <!-- Cover / Patch Brush Tool -->
-            <div class="panel-section">
-              <h3 class="section-label" data-i18n="coverBrushTitle">Cover / Patch Brush</h3>
-              <p class="panel-hint" data-i18n="coverBrushHint">Paint over unwanted text or spots on a card, then add fresh text or a Photo Frame on top.</p>
-              <div class="field-row align-center">
-                <input type="color" id="brushColorInput" class="color-input" value="#ffffff" />
-                <button type="button" class="btn btn-outline btn-sm flex-1" id="btnEyedropper" data-i18n="pickCardColor">Eyedropper</button>
-                <button type="button" class="btn btn-primary btn-sm flex-1" id="btnToggleBrush" data-i18n="startBrush">Start Brush</button>
-              </div>
-              <div class="field-group">
-                <div class="range-header">
-                  <label for="brushSizeRange" data-i18n="brushSize">Brush Size</label>
-                  <span id="brushSizeVal">28</span>
-                </div>
-                <input type="range" id="brushSizeRange" min="6" max="90" step="2" value="28" />
-              </div>
-            </div>
-
-            <!-- Standard Photo Filters -->
-            <div class="panel-section" id="photoControls">
-              <h3 class="section-label" data-i18n="photoAdjustments">Photo Adjustments</h3>
-
-              <div class="field-group">
-                <div class="range-header">
-                  <label for="photoBrightness" data-i18n="brightness">Brightness</label>
-                  <span id="photoBrightnessVal">0</span>
-                </div>
-                <input type="range" id="photoBrightness" min="-0.6" max="0.6" step="0.05" value="0" />
-              </div>
-
-              <div class="field-group">
-                <div class="range-header">
-                  <label for="photoContrast" data-i18n="contrast">Contrast</label>
-                  <span id="photoContrastVal">0</span>
-                </div>
-                <input type="range" id="photoContrast" min="-0.6" max="0.6" step="0.05" value="0" />
-              </div>
-
-              <div class="field-group">
-                <div class="range-header">
-                  <label for="photoSaturation" data-i18n="saturation">Saturation</label>
-                  <span id="photoSaturationVal">0</span>
-                </div>
-                <input type="range" id="photoSaturation" min="-1" max="1" step="0.05" value="0" />
-              </div>
-
-              <div class="field-group">
-                <div class="range-header">
-                  <label for="photoOpacity" data-i18n="opacity">Opacity</label>
-                  <span id="photoOpacityVal">100%</span>
-                </div>
-                <input type="range" id="photoOpacity" min="0.1" max="1" step="0.05" value="1" />
-              </div>
-
-              <div class="btn-grid-2">
-                <button type="button" class="btn btn-outline btn-sm" id="btnPhotoGrayscale" data-i18n="grayscale">Grayscale</button>
-                <button type="button" class="btn btn-outline btn-sm" id="btnPhotoSepia" data-i18n="sepia">Sepia</button>
-                <button type="button" class="btn btn-outline btn-sm" id="btnPhotoFlipH" data-i18n="flipH">Flip H</button>
-                <button type="button" class="btn btn-outline btn-sm" id="btnPhotoFlipV" data-i18n="flipV">Flip V</button>
-              </div>
-
-              <div class="field-group" style="margin-top:12px;">
-                <div class="range-header">
-                  <label for="photoRadius" data-i18n="roundedMask">Rounded Corners</label>
-                  <span id="photoRadiusVal">0</span>
-                </div>
-                <input type="range" id="photoRadius" min="0" max="200" step="5" value="0" />
-              </div>
-
-              <div class="field-row">
-                <div class="field-group">
-                  <label for="photoBorderColor" data-i18n="borderColor">Border</label>
-                  <input type="color" id="photoBorderColor" class="color-input" value="#0f766e" />
-                </div>
-                <div class="field-group flex-1">
-                  <div class="range-header">
-                    <label for="photoBorderWidth" data-i18n="borderWidth">Border Width</label>
-                    <span id="photoBorderWidthVal">0</span>
-                  </div>
-                  <input type="range" id="photoBorderWidth" min="0" max="30" step="1" value="0" />
-                </div>
-              </div>
-
-              <button type="button" class="btn btn-outline btn-block btn-sm" id="btnPhotoReset" data-i18n="resetFilters">Reset Photo</button>
-            </div>
+            <button type="button" id="btnHomeInstall" class="btn btn-ghost-light btn-lg hidden">
+              <span>📲</span> <span data-i18n="install_app">Install Crafta App</span>
+            </button>
           </div>
-
-          <div class="sub-tab-pane" id="photoPaneStock">
-            <div class="search-row">
-              <input type="search" id="stockSearchInput" class="form-control flex-1" data-i18n-placeholder="stockSearchPlaceholder" placeholder="Search flowers, food, wedding..." />
-              <button type="button" class="btn btn-primary btn-sm" id="btnStockSearch" data-i18n="search">Search</button>
-            </div>
-            <div class="field-row align-center" style="margin-top:8px;">
-              <select id="stockProviderSelect" class="form-control flex-1" aria-label="Photo provider">
-                <option value="wikimedia" data-i18n="provWikimedia">Wikimedia Commons (Free, No Key)</option>
-                <option value="pixabay" data-i18n="provPixabay">Pixabay (Optional API Key)</option>
-                <option value="pexels" data-i18n="provPexels">Pexels (Optional API Key)</option>
-              </select>
-              <button type="button" class="btn btn-outline btn-sm" id="btnStockKeySettings" data-i18n-title="optionalStockKeys" title="API Keys">⚙</button>
-            </div>
-            <div class="quick-chips" id="stockQuickChips"></div>
-            <div class="stock-status" id="stockStatus"></div>
-            <div class="stock-grid" id="stockResultsGrid"></div>
-          </div>
-        </section>
-
-        <!-- 4. Elements Panel (Interactive Photo Frames + Iconify Search + Shapes + Quick SVG + Community Stickers) -->
-        <section class="tool-panel" id="panel-elements">
-          <h3 class="section-label" data-i18n="photoFramesTitle">Interactive Photo Frames</h3>
-          <p class="panel-hint" data-i18n="photoFramesHint">Add a clipped frame, then tap Insert / Replace Photo.</p>
-          <div class="frames-grid" id="photoFramesGrid"></div>
-
-          <div class="panel-section">
-            <div class="field-row">
-              <div class="field-group flex-1">
-                <label for="elFillColor" data-i18n="fillColor">Fill Color</label>
-                <input type="color" id="elFillColor" class="color-input full" value="#0f766e" />
-              </div>
-              <div class="field-group flex-1">
-                <label for="elStrokeColor" data-i18n="strokeColor">Stroke Color</label>
-                <input type="color" id="elStrokeColor" class="color-input full" value="#0f172a" />
-              </div>
-            </div>
-
-            <h3 class="section-label" data-i18n="searchVectorIcons">Search Free Vector Icons</h3>
-            <div class="search-row">
-              <input type="search" id="iconifySearchInput" class="form-control flex-1" data-i18n-placeholder="iconSearchPlaceholder" placeholder="Search 200k+ SVG icons..." />
-              <button type="button" class="btn btn-primary btn-sm" id="btnIconifySearch" data-i18n="search">Search</button>
-            </div>
-            <div class="quick-chips" id="iconQuickChips"></div>
-            <div class="stock-status" id="iconifyStatus"></div>
-            <div class="iconify-grid" id="iconifyResultsGrid"></div>
-          </div>
-
-          <div class="panel-section">
-            <h3 class="section-label" data-i18n="shapes">Shapes</h3>
-            <div class="elements-grid" id="shapesGrid"></div>
-
-            <h3 class="section-label" data-i18n="stickersIcons">Quick SVG Icons</h3>
-            <div class="elements-grid" id="iconsGrid"></div>
-
-            <div id="communityStickersWrap" class="hidden">
-              <h3 class="section-label" data-i18n="communityStickers">Community Stickers</h3>
-              <div class="elements-grid" id="communityStickersGrid"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 5. Background Panel -->
-        <section class="tool-panel" id="panel-background">
-          <h3 class="section-label" data-i18n="solidColor">Solid Color</h3>
-          <div class="field-row align-center">
-            <input type="color" id="bgSolidColor" class="color-input" value="#ffffff" />
-            <div class="swatch-row" id="bgSwatches"></div>
-          </div>
-
-          <h3 class="section-label" data-i18n="gradients">Curated Gradients</h3>
-          <div class="gradients-grid" id="bgGradientsGrid"></div>
-
-          <h3 class="section-label" data-i18n="bgImage">Background Image</h3>
-          <input type="file" id="bgFileInput" accept="image/*" hidden />
-          <div class="stack-buttons">
-            <button type="button" class="btn btn-primary btn-block" id="btnUploadBg" data-i18n="uploadBgImage">Upload Background Image</button>
-            <button type="button" class="btn btn-outline btn-block btn-sm" id="btnClearBgImage" data-i18n="removeBgImage">Remove Background Image</button>
-          </div>
-        </section>
-
-        <!-- 6. Layers Panel -->
-        <section class="tool-panel" id="panel-layers">
-          <p class="panel-hint" data-i18n="layersHint">Manage order, lock, visibility, or remove objects.</p>
-          <div class="layers-list" id="layersList"></div>
-        </section>
-      </div>
-    </aside>
-
-    <!-- Center Workspace Stage -->
-    <main class="workspace-stage">
-      <!-- Brush / Eyedropper Active Banner -->
-      <div class="mode-banner hidden" id="modeBanner">
-        <span id="modeBannerText"></span>
-        <button type="button" class="btn btn-primary btn-xs" id="btnExitMode" data-i18n="done">Done</button>
-      </div>
-
-      <!-- Context Properties Bar -->
-      <div class="context-bar hidden" id="contextBar">
-        <div class="ctx-group hidden" id="ctxFrameOnly">
-          <button type="button" class="btn btn-accent btn-xs" id="ctxReplacePhoto" data-i18n="insertReplacePhoto">Insert / Replace Photo</button>
         </div>
+      </section>
 
-        <div class="ctx-group" id="ctxColorGroup">
-          <label class="ctx-color-wrap" data-i18n-title="color" title="Color">
-            <input type="color" id="ctxColor" value="#0f766e" />
-            <span class="ctx-label" data-i18n="color">Color</span>
-          </label>
-          <label class="ctx-color-wrap" id="ctxStrokeWrap" data-i18n-title="strokeColor" title="Stroke">
-            <input type="color" id="ctxStrokeColor" value="#0f172a" />
-            <span class="ctx-label" data-i18n="stroke">Stroke</span>
-          </label>
+      <!-- Quick-Launch Size Pills -->
+      <section class="home-section">
+        <div class="section-head">
+          <h2 data-i18n="quick_sizes">Quick Start Sizes</h2>
         </div>
-
-        <div class="ctx-group" id="ctxTextOnly">
-          <select id="ctxFont" class="ctx-select" aria-label="Font"></select>
-          <input type="number" id="ctxSize" class="ctx-num" min="8" max="400" value="48" aria-label="Font size" />
-        </div>
-
-        <div class="ctx-group">
-          <span class="ctx-label" data-i18n="opacity">Opacity</span>
-          <input type="range" id="ctxOpacity" class="ctx-range" min="0.1" max="1" step="0.05" value="1" />
-        </div>
-
-        <div class="ctx-group ctx-actions">
-          <button type="button" class="ctx-btn" id="ctxForward" data-i18n-title="bringForward" title="Bring Forward">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+        <div class="size-pills-row" id="homeSizePills">
+          <button type="button" class="size-pill" data-w="1080" data-h="1520" data-cat="festivals" data-sub="Wedding">
+            <span class="pill-icon">💍</span>
+            <span class="pill-label" data-i18n="size_wedding">Wedding Card</span>
+            <span class="pill-dim">1080×1520</span>
           </button>
-          <button type="button" class="ctx-btn" id="ctxBackward" data-i18n-title="sendBackward" title="Send Backward">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          <button type="button" class="size-pill" data-w="1280" data-h="720" data-cat="social" data-sub="YouTube Thumbnail">
+            <span class="pill-icon">▶️</span>
+            <span class="pill-label" data-i18n="size_youtube">YouTube Thumbnail</span>
+            <span class="pill-dim">1280×720</span>
           </button>
-          <button type="button" class="ctx-btn" id="ctxDuplicate" data-i18n-title="duplicate" title="Duplicate">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <button type="button" class="size-pill" data-w="1080" data-h="1080" data-cat="social" data-sub="Instagram Post">
+            <span class="pill-icon">📸</span>
+            <span class="pill-label" data-i18n="size_instagram">Instagram Post</span>
+            <span class="pill-dim">1080×1080</span>
           </button>
-          <button type="button" class="ctx-btn" id="ctxLock" data-i18n-title="lock" title="Lock / Unlock">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <button type="button" class="size-pill" data-w="1240" data-h="1754" data-cat="education" data-sub="Project Front Page">
+            <span class="pill-icon">📘</span>
+            <span class="pill-label" data-i18n="size_project">Project Front Page</span>
+            <span class="pill-dim">1240×1754</span>
           </button>
-          <button type="button" class="ctx-btn ctx-delete" id="ctxDelete" data-i18n-title="delete" title="Delete">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          <button type="button" class="size-pill" data-w="1050" data-h="600" data-cat="business" data-sub="Visiting Card">
+            <span class="pill-icon">🪪</span>
+            <span class="pill-label" data-i18n="size_visiting">Visiting Card</span>
+            <span class="pill-dim">1050×600</span>
           </button>
         </div>
-      </div>
+      </section>
 
-      <!-- Canvas Viewport -->
-      <div class="canvas-viewport" id="canvasViewport">
-        <div class="canvas-wrapper" id="canvasWrapper">
-          <canvas id="craftaCanvas"></canvas>
+      <!-- 4 Big Visual Category Cards -->
+      <section class="home-section">
+        <div class="section-head">
+          <h2 data-i18n="explore_categories">Explore Categories</h2>
         </div>
-      </div>
+        <div class="category-cards-grid">
+          <button type="button" class="cat-card cat-festivals" data-open-cat="festivals">
+            <div class="cat-card-icon">🪔</div>
+            <div class="cat-card-body">
+              <h3 data-i18n="cat_festivals">Festivals &amp; Occasions</h3>
+              <p data-i18n="cat_festivals_desc">Wedding, Durga Puja, Diwali, Eid, Birthday</p>
+            </div>
+            <span class="cat-arrow">→</span>
+          </button>
+          <button type="button" class="cat-card cat-business" data-open-cat="business">
+            <div class="cat-card-icon">🏪</div>
+            <div class="cat-card-body">
+              <h3 data-i18n="cat_business">Business</h3>
+              <p data-i18n="cat_business_desc">Shop Offers, Visiting Cards, Menus, Flyers</p>
+            </div>
+            <span class="cat-arrow">→</span>
+          </button>
+          <button type="button" class="cat-card cat-social" data-open-cat="social">
+            <div class="cat-card-icon">📱</div>
+            <div class="cat-card-body">
+              <h3 data-i18n="cat_social">Social Media</h3>
+              <p data-i18n="cat_social_desc">Instagram, YouTube, WhatsApp Status</p>
+            </div>
+            <span class="cat-arrow">→</span>
+          </button>
+          <button type="button" class="cat-card cat-education" data-open-cat="education">
+            <div class="cat-card-icon">🎓</div>
+            <div class="cat-card-body">
+              <h3 data-i18n="cat_education">Education</h3>
+              <p data-i18n="cat_education_desc">Project Front Pages, Certificates, Notices</p>
+            </div>
+            <span class="cat-arrow">→</span>
+          </button>
+        </div>
+      </section>
 
-      <!-- Multi-Page Strip & Zoom Footer -->
-      <div class="stage-footer">
-        <div class="page-strip">
-          <div class="page-tabs" id="pageTabs"></div>
-          <div class="page-actions">
-            <button type="button" class="btn btn-primary btn-xs" id="btnAddPage" data-i18n="addPage">+ Add Page</button>
-            <button type="button" class="btn btn-outline btn-xs" id="btnDuplicatePage" data-i18n="duplicate">Duplicate</button>
-            <button type="button" class="btn btn-danger btn-xs" id="btnDeletePage" data-i18n="delete">Delete</button>
-          </div>
+      <!-- Recent / My Designs Strip -->
+      <section class="home-section">
+        <div class="section-head">
+          <h2 data-i18n="recent_my_designs">Recent / My Designs</h2>
+          <button type="button" id="btnHomeViewAllDesigns" class="link-btn" data-i18n="open_editor">Open Editor →</button>
         </div>
+        <div id="homeRecentStrip" class="recent-strip">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
 
-        <div class="zoom-controls">
-          <button type="button" class="icon-btn-sm" id="btnZoomOut" data-i18n-title="zoomOut" title="Zoom Out">−</button>
-          <span class="zoom-label" id="zoomLabel">100%</span>
-          <button type="button" class="icon-btn-sm" id="btnZoomIn" data-i18n-title="zoomIn" title="Zoom In">+</button>
-          <button type="button" class="btn btn-outline btn-xs" id="btnZoomFit" data-i18n="fit">Fit</button>
+      <!-- Featured Starter Templates Strip -->
+      <section class="home-section">
+        <div class="section-head">
+          <h2 data-i18n="featured_templates">Popular Indian Templates</h2>
         </div>
-      </div>
+        <div id="homeFeaturedStrip" class="recent-strip">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
     </main>
   </div>
 
-  <!-- Modal 1: Canvas Size Presets -->
-  <div class="modal-backdrop hidden" id="sizeModal" role="dialog" aria-modal="true">
-    <div class="modal-card modal-lg">
-      <div class="modal-header">
-        <h3 data-i18n="canvasSize">Canvas Size</h3>
-        <button type="button" class="icon-btn modal-close" data-close-modal="sizeModal">&times;</button>
+  <!-- =========================================================
+       2. EDITOR WORKSPACE (Clean Mobile Topbar + Sidebar/Drawer)
+       ========================================================= -->
+  <div id="editorView" class="editor-view hidden">
+    <!-- Clean Mobile-Safe Top Bar (360px Safe!) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="btnBackHome" class="icon-btn" title="Back to Home" aria-label="Back to Home">🏠</button>
+        <img src="logo.png" alt="Crafta" class="topbar-logo" onerror="this.src=window.CRAFTA_FALLBACK_LOGO" />
+        <button type="button" id="btnUndo" class="icon-btn" title="Undo" aria-label="Undo">↩️</button>
+        <button type="button" id="btnRedo" class="icon-btn" title="Redo" aria-label="Redo">↪️</button>
+        <button type="button" id="btnCanvasSize" class="size-chip" title="Canvas Size">1080×1080</button>
       </div>
-      <div class="modal-body">
-        <div class="presets-list" id="sizePresetsList"></div>
-        <div class="custom-size-box">
-          <h4 data-i18n="customSize">Custom Size (px)</h4>
-          <div class="field-row align-end">
-            <div class="field-group flex-1">
-              <label for="customWidth" data-i18n="width">Width</label>
-              <input type="number" id="customWidth" class="form-control" min="200" max="4000" value="1080" />
+      <div class="topbar-right">
+        <button type="button" id="btnQuickSave" class="icon-btn" title="Save Design" aria-label="Save Design">💾</button>
+        <button type="button" id="btnOpenExport" class="btn btn-export">
+          <span>⬇️</span> <span data-i18n="export">Export</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <!-- Navigation Rail (Left on Desktop, Bottom Bar on Mobile) -->
+      <nav class="nav-rail" id="navRail" aria-label="Studio Tools">
+        <button type="button" class="nav-tab active" data-tab="templates">
+          <span class="nav-ico">🎨</span>
+          <span class="nav-lbl" data-i18n="tab_templates">Templates</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="text">
+          <span class="nav-ico">🔤</span>
+          <span class="nav-lbl" data-i18n="tab_text">Text</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="elements">
+          <span class="nav-ico">✨</span>
+          <span class="nav-lbl" data-i18n="tab_elements">Elements</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="photos">
+          <span class="nav-ico">🖼️</span>
+          <span class="nav-lbl" data-i18n="tab_photos">Photos</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="draw">
+          <span class="nav-ico">🖌️</span>
+          <span class="nav-lbl" data-i18n="tab_brush">Brush</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="you">
+          <span class="nav-ico-wrap">
+            <span class="nav-ico">👤</span>
+            <span id="navAdminPendingDot" class="pending-dot hidden"></span>
+          </span>
+          <span class="nav-lbl" data-i18n="tab_you">You</span>
+        </button>
+      </nav>
+
+      <!-- Side Tool Drawer -->
+      <aside class="tool-drawer" id="toolDrawer">
+        <div class="drawer-mobile-handle">
+          <span id="drawerTitle" data-i18n="tab_templates">Templates</span>
+          <button type="button" id="btnCloseDrawer" class="icon-btn-sm" aria-label="Close panel">✕</button>
+        </div>
+
+        <!-- TAB 1: TEMPLATES (Strict 4-Category & Sub-Folder Filtering + Lazy Load) -->
+        <div class="drawer-panel active" id="panel-templates">
+          <div class="panel-group">
+            <div class="cat-filter-row" id="tplCategoryTabs">
+              <button type="button" class="chip active" data-cat="festivals" data-i18n="cat_festivals_short">Festivals</button>
+              <button type="button" class="chip" data-cat="business" data-i18n="cat_business">Business</button>
+              <button type="button" class="chip" data-cat="social" data-i18n="cat_social">Social</button>
+              <button type="button" class="chip" data-cat="education" data-i18n="cat_education">Education</button>
             </div>
-            <span class="multiply-sign">×</span>
-            <div class="field-group flex-1">
-              <label for="customHeight" data-i18n="height">Height</label>
-              <input type="number" id="customHeight" class="form-control" min="200" max="4000" value="1080" />
+            <div class="subfolder-row" id="tplSubfolderTabs">
+              <!-- Populated strictly per active category -->
             </div>
-            <button type="button" class="btn btn-primary" id="btnApplyCustomSize" data-i18n="apply">Apply</button>
+            <input type="search" id="tplSearchInput" class="input" placeholder="Search templates..." data-i18n-placeholder="search_templates" />
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 2: My Designs (Local Storage) -->
-  <div class="modal-backdrop hidden" id="designsModal" role="dialog" aria-modal="true">
-    <div class="modal-card modal-lg">
-      <div class="modal-header">
-        <h3 data-i18n="myDesigns">My Designs</h3>
-        <button type="button" class="icon-btn modal-close" data-close-modal="designsModal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="save-project-row">
-          <input type="text" id="projectNameInput" class="form-control flex-1" data-i18n-placeholder="projectNamePlaceholder" placeholder="Enter project name..." />
-          <button type="button" class="btn btn-export" id="btnSaveProject" data-i18n="saveProject">Save Project</button>
-        </div>
-        <div class="saved-projects-grid" id="savedProjectsList"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 3: Export HD PNG / JPG / Multi-Page PDF -->
-  <div class="modal-backdrop hidden" id="exportModal" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 data-i18n="exportDesign">Export Design</h3>
-        <button type="button" class="icon-btn modal-close" data-close-modal="exportModal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p class="panel-hint" data-i18n="exportHint">Download your current page in crisp HD or export all pages as a single PDF.</p>
-        <div class="export-options">
-          <button type="button" class="export-card" id="btnExportPng">
-            <div class="export-card-title" data-i18n="downloadPng">HD PNG (2×)</div>
-            <div class="export-card-sub" data-i18n="downloadPngSub">Active page • Crisp high resolution</div>
-          </button>
-          <button type="button" class="export-card" id="btnExportJpg">
-            <div class="export-card-title" data-i18n="downloadJpg">HD JPG (2×)</div>
-            <div class="export-card-sub" data-i18n="downloadJpgSub">Active page • Lightweight for sharing</div>
-          </button>
-          <button type="button" class="export-card export-card-pdf" id="btnExportPdf">
-            <div class="export-card-title" data-i18n="downloadPdf">Multi-Page PDF</div>
-            <div class="export-card-sub" data-i18n="downloadPdfSub">All pages combined • Print ready</div>
-          </button>
-        </div>
-        <div class="export-status" id="exportStatus"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 4: Zero-Payout Community Design Uploader -->
-  <div class="modal-backdrop hidden" id="shareModal" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3 data-i18n="shareToCommunity">Share to Community</h3>
-        <button type="button" class="icon-btn modal-close" data-close-modal="shareModal">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="info-banner" data-i18n="communityZeroPayoutNote">
-          Contribute templates or stickers for free community credit &amp; recognition ("Designed by Your Name"). No payouts or commissions.
+          <div id="templateGrid" class="template-grid"></div>
+          <button type="button" id="btnLoadMoreTemplates" class="btn btn-outline btn-block hidden" data-i18n="load_more">Load More</button>
         </div>
 
-        <div class="sub-tabs" style="margin-bottom:12px;">
-          <button type="button" class="sub-tab active" data-share-mode="canvas" data-i18n="shareCurrentCanvas">Current Canvas</button>
-          <button type="button" class="sub-tab" data-share-mode="image" data-i18n="shareUploadImage">Upload Card / Sticker</button>
-        </div>
+        <!-- TAB 2: TEXT (Indic Fonts, Swatches, Curved Text, 3D Gold Presets) -->
+        <div class="drawer-panel" id="panel-text">
+          <div class="panel-group">
+            <button type="button" id="btnAddHeading" class="btn btn-primary btn-block" data-i18n="add_heading">+ Add Heading</button>
+            <div class="btn-row-2">
+              <button type="button" id="btnAddSubheading" class="btn btn-outline" data-i18n="add_subheading">+ Subheading</button>
+              <button type="button" id="btnAddBody" class="btn btn-outline" data-i18n="add_body">+ Body Text</button>
+            </div>
+            <button type="button" id="btnInsertBrandFooterText" class="btn btn-amber-soft btn-block">
+              <span>🏪</span> <span data-i18n="insert_brand_footer">1-Tap Insert Shop Brand Footer</span>
+            </button>
+          </div>
 
-        <div id="shareImageUploadBox" class="field-group hidden">
-          <label for="shareImageFile" data-i18n="chooseImageFile">Choose PNG / JPG File</label>
-          <input type="file" id="shareImageFile" accept="image/*" class="form-control" style="padding-top:6px;" />
-          <div class="field-group" style="margin-top:8px;">
-            <label for="shareAssetType" data-i18n="itemType">Item Type</label>
-            <select id="shareAssetType" class="form-control">
-              <option value="template" data-i18n="typeTemplateCard">Card / Template Background</option>
-              <option value="sticker" data-i18n="typeSticker">Sticker / Element</option>
+          <div class="panel-group">
+            <label class="field-label" data-i18n="edit_selected_text">Selected Text</label>
+            <textarea id="txtContentInput" class="input textarea-sm" rows="2" placeholder="Tap text on canvas to edit..." data-i18n-placeholder="tap_text_placeholder"></textarea>
+          </div>
+
+          <div class="panel-group">
+            <label class="field-label" data-i18n="font_family">Font (Bengali / Hindi / English)</label>
+            <select id="txtFontSelect" class="input">
+              <optgroup label="Bengali (বাংলা)">
+                <option value="Hind Siliguri">Hind Siliguri (Clean)</option>
+                <option value="Galada">Galada (Handwriting)</option>
+                <option value="Atma">Atma (Playful Brush)</option>
+                <option value="Tiro Bangla">Tiro Bangla (Classic Serif)</option>
+              </optgroup>
+              <optgroup label="Hindi (हिन्दी)">
+                <option value="Noto Sans Devanagari">Noto Sans Devanagari</option>
+                <option value="Kalam">Kalam (Handwriting)</option>
+                <option value="Rozha One">Rozha One (Royal Display)</option>
+              </optgroup>
+              <optgroup label="English">
+                <option value="Poppins">Poppins (Modern)</option>
+                <option value="Playfair Display">Playfair Display (Royal)</option>
+                <option value="Montserrat">Montserrat (Bold)</option>
+                <option value="Dancing Script">Dancing Script (Calligraphy)</option>
+                <option value="Pacifico">Pacifico (Brush)</option>
+              </optgroup>
             </select>
+
+            <div class="slider-row">
+              <span data-i18n="font_size">Size</span>
+              <input type="range" id="txtSizeRange" min="16" max="160" value="56" />
+              <span id="txtSizeVal" class="val-pill">56</span>
+            </div>
+
+            <div class="btn-row-4">
+              <button type="button" id="btnTxtBold" class="btn btn-chip" title="Bold"><b>B</b></button>
+              <button type="button" id="btnTxtItalic" class="btn btn-chip" title="Italic"><i>I</i></button>
+              <button type="button" id="btnTxtAlignLeft" class="btn btn-chip" title="Left">⫷</button>
+              <button type="button" id="btnTxtAlignCenter" class="btn btn-chip" title="Center">≡</button>
+            </div>
+          </div>
+
+          <!-- v4: Curved / Arc Text -->
+          <div class="panel-group card-soft">
+            <div class="toggle-row">
+              <label class="field-label mb-0" data-i18n="curved_text">Curved / Arc Text</label>
+              <label class="switch">
+                <input type="checkbox" id="chkCurvedText" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="slider-row" id="curveBendWrap">
+              <span data-i18n="curve_bend">Bend</span>
+              <input type="range" id="txtCurveRange" min="-100" max="100" value="40" />
+              <span id="txtCurveVal" class="val-pill">40%</span>
+            </div>
+          </div>
+
+          <!-- v4: 1-Tap 3D Gold & Style Presets -->
+          <div class="panel-group">
+            <label class="field-label" data-i18n="text_style_presets">Text Style Presets</label>
+            <div class="preset-grid-2">
+              <button type="button" class="style-preset-btn preset-gold" data-text-preset="gold" data-i18n="preset_gold">✨ Gold Foil Glow</button>
+              <button type="button" class="style-preset-btn preset-3d" data-text-preset="extrude3d" data-i18n="preset_3d">🧊 3D Extruded</button>
+              <button type="button" class="style-preset-btn preset-neon" data-text-preset="neon" data-i18n="preset_neon">⚡ Neon Outline</button>
+              <button type="button" class="style-preset-btn preset-ribbon" data-text-preset="ribbon" data-i18n="preset_ribbon">🎀 Clean Ribbon</button>
+              <button type="button" class="style-preset-btn" data-text-preset="none" data-i18n="preset_normal">Reset Normal</button>
+            </div>
+          </div>
+
+          <!-- Color Swatches -->
+          <div class="panel-group">
+            <label class="field-label" data-i18n="text_color">Text Color</label>
+            <div id="textSwatches" class="swatch-grid"></div>
+            <div class="color-picker-row">
+              <input type="color" id="txtColorPicker" value="#0f766e" />
+              <span class="muted-sm" data-i18n="custom_color">Custom Color</span>
+            </div>
           </div>
         </div>
 
-        <div class="field-group">
-          <label for="shareTitleInput" data-i18n="designTitle">Design Title</label>
-          <input type="text" id="shareTitleInput" class="form-control" data-i18n-placeholder="designTitlePlaceholder" placeholder="e.g., Royal Bengali Wedding Card" />
+        <!-- TAB 3: ELEMENTS (Indian Borders/Stickers + QR Maker + Iconify + Shapes) -->
+        <div class="drawer-panel" id="panel-elements">
+          <!-- Sub-tabs inside Elements -->
+          <div class="subtab-bar">
+            <button type="button" class="subtab active" data-el-sub="indian" data-i18n="el_indian">🪔 Indian</button>
+            <button type="button" class="subtab" data-el-sub="qr" data-i18n="el_qr">📱 QR Code</button>
+            <button type="button" class="subtab" data-el-sub="iconify" data-i18n="el_icons">⭐ Icons</button>
+            <button type="button" class="subtab" data-el-sub="shapes" data-i18n="el_shapes">⬜ Shapes</button>
+          </div>
+
+          <!-- Sub-panel: Indian Decorative Borders & Festive Stickers (v4) -->
+          <div class="el-subpanel active" id="elSub-indian">
+            <div class="panel-group">
+              <div class="color-pair-row">
+                <label class="mini-color">
+                  <span data-i18n="primary_color">Primary</span>
+                  <input type="color" id="stickerPrimaryColor" value="#d97706" />
+                </label>
+                <label class="mini-color">
+                  <span data-i18n="accent_color">Accent</span>
+                  <input type="color" id="stickerAccentColor" value="#b91c1c" />
+                </label>
+              </div>
+              <p class="muted-xs" data-i18n="sticker_recolor_hint">Tap any border/sticker to add. Change colors to recolor selected sticker!</p>
+            </div>
+            <div id="indianStickersGrid" class="sticker-grid"></div>
+          </div>
+
+          <!-- Sub-panel: Built-in QR Code Generator (v4) -->
+          <div class="el-subpanel" id="elSub-qr">
+            <div class="panel-group card-soft">
+              <label class="field-label" data-i18n="qr_type">QR Code Purpose</label>
+              <select id="qrTypeSelect" class="input">
+                <option value="maps" data-i18n="qr_maps">Wedding Venue (Google Maps Link)</option>
+                <option value="whatsapp" data-i18n="qr_whatsapp">WhatsApp Chat (wa.me)</option>
+                <option value="upi" data-i18n="qr_upi">UPI Payment (upi://pay)</option>
+                <option value="web" data-i18n="qr_web">Website / Phone Link</option>
+              </select>
+
+              <div id="qrInputsMaps" class="qr-fields">
+                <input type="url" id="qrMapsUrl" class="input" placeholder="https://maps.google.com/?q=..." />
+              </div>
+              <div id="qrInputsWa" class="qr-fields hidden">
+                <input type="tel" id="qrWaPhone" class="input" placeholder="919876543210 (with country code)" />
+                <input type="text" id="qrWaMsg" class="input" placeholder="Hi! I saw your poster on Crafta" />
+              </div>
+              <div id="qrInputsUpi" class="qr-fields hidden">
+                <input type="text" id="qrUpiId" class="input" placeholder="shopname@upi" />
+                <input type="text" id="qrUpiName" class="input" placeholder="Shop / Payee Name" />
+                <input type="number" id="qrUpiAmount" class="input" placeholder="Amount ₹ (optional)" />
+              </div>
+              <div id="qrInputsWeb" class="qr-fields hidden">
+                <input type="text" id="qrWebUrl" class="input" placeholder="https://yourwebsite.com or tel:+91..." />
+              </div>
+
+              <div class="color-pair-row">
+                <label class="mini-color">
+                  <span data-i18n="qr_fg">QR Color</span>
+                  <input type="color" id="qrFgColor" value="#0f766e" />
+                </label>
+                <label class="mini-color">
+                  <span data-i18n="qr_bg">Background</span>
+                  <input type="color" id="qrBgColor" value="#ffffff" />
+                </label>
+              </div>
+
+              <div class="qr-preview-box">
+                <canvas id="qrPreviewCanvas" width="160" height="160"></canvas>
+              </div>
+              <button type="button" id="btnInsertQr" class="btn btn-primary btn-block" data-i18n="insert_qr">Insert QR on Canvas</button>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Iconify SVG Icons (v3) -->
+          <div class="el-subpanel" id="elSub-iconify">
+            <div class="panel-group">
+              <div class="search-row">
+                <input type="search" id="iconifySearchInput" class="input" placeholder="Search icons (flower, shop, phone...)" data-i18n-placeholder="search_icons" />
+                <button type="button" id="btnIconifySearch" class="btn btn-primary btn-sm" data-i18n="search">Go</button>
+              </div>
+              <div class="color-picker-row">
+                <input type="color" id="iconifyColorPicker" value="#0f766e" />
+                <span class="muted-sm" data-i18n="icon_color">Icon Color</span>
+              </div>
+            </div>
+            <div id="iconifyGrid" class="icon-grid"></div>
+          </div>
+
+          <!-- Sub-panel: Basic Shapes & Canvas BG -->
+          <div class="el-subpanel" id="elSub-shapes">
+            <div class="panel-group">
+              <label class="field-label" data-i18n="basic_shapes">Basic Shapes</label>
+              <div class="btn-row-2">
+                <button type="button" class="btn btn-outline" data-add-shape="rect" data-i18n="shape_rect">▭ Rectangle</button>
+                <button type="button" class="btn btn-outline" data-add-shape="circle" data-i18n="shape_circle">⚪ Circle</button>
+                <button type="button" class="btn btn-outline" data-add-shape="pill" data-i18n="shape_pill">💊 Pill Badge</button>
+                <button type="button" class="btn btn-outline" data-add-shape="line" data-i18n="shape_line">➖ Divider Line</button>
+              </div>
+              <div class="color-picker-row">
+                <input type="color" id="shapeColorPicker" value="#0f766e" />
+                <span class="muted-sm" data-i18n="shape_fill">Fill Color</span>
+              </div>
+            </div>
+            <div class="panel-group">
+              <label class="field-label" data-i18n="canvas_bg">Canvas Background</label>
+              <div id="bgSwatches" class="swatch-grid"></div>
+              <div class="color-picker-row">
+                <input type="color" id="canvasBgPicker" value="#fffdf7" />
+                <span class="muted-sm" data-i18n="bg_color">Background Color</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="field-row">
-          <div class="field-group flex-1">
-            <label for="shareCategorySelect" data-i18n="category">Category</label>
-            <select id="shareCategorySelect" class="form-control"></select>
+        <!-- TAB 4: PHOTOS (Upload, Photo Frames, Magic Cutout BG Remover, Wikimedia) -->
+        <div class="drawer-panel" id="panel-photos">
+          <div class="panel-group">
+            <label class="btn btn-primary btn-block file-btn">
+              <span>📤</span> <span data-i18n="upload_photo">Upload Photo from Device</span>
+              <input type="file" id="photoUploadInput" accept="image/*" hidden />
+            </label>
           </div>
-          <div class="field-group flex-1">
-            <label for="shareSubcatSelect" data-i18n="subCategory">Sub-Folder</label>
-            <select id="shareSubcatSelect" class="form-control"></select>
+
+          <!-- Photo Frames (v3) -->
+          <div class="panel-group card-soft">
+            <label class="field-label" data-i18n="photo_frames">Photo Frames (Select a photo first)</label>
+            <div class="frame-grid">
+              <button type="button" class="frame-btn" data-frame="none" data-i18n="frame_none">⬜ None</button>
+              <button type="button" class="frame-btn" data-frame="circle" data-i18n="frame_circle">⚪ Circle</button>
+              <button type="button" class="frame-btn" data-frame="heart" data-i18n="frame_heart">❤️ Heart</button>
+              <button type="button" class="frame-btn" data-frame="arch" data-i18n="frame_arch">🏛️ Arch</button>
+              <button type="button" class="frame-btn" data-frame="rounded" data-i18n="frame_rounded">🔲 Rounded</button>
+            </div>
+          </div>
+
+          <!-- v4: 1-Click Photo Background Remover (Magic Cutout) -->
+          <div class="panel-group card-soft highlight-teal">
+            <label class="field-label" data-i18n="bg_remover_title">🪄 Magic Cutout (Remove Background)</label>
+            <p class="muted-xs" data-i18n="bg_remover_desc">Removes plain/studio backgrounds locally in your browser. Zero API needed.</p>
+            <div class="slider-row">
+              <span data-i18n="tolerance">Tolerance</span>
+              <input type="range" id="bgRemoveTolerance" min="8" max="100" value="38" />
+              <span id="bgRemoveTolVal" class="val-pill">38</span>
+            </div>
+            <div class="btn-row-2">
+              <button type="button" id="btnRemovePhotoBg" class="btn btn-primary btn-sm" data-i18n="remove_bg_btn">Remove Background</button>
+              <button type="button" id="btnRestorePhotoBg" class="btn btn-outline btn-sm" data-i18n="restore_photo">Restore Original</button>
+            </div>
+          </div>
+
+          <!-- Wikimedia Commons Free Photos (v3) -->
+          <div class="panel-group">
+            <label class="field-label" data-i18n="wikimedia_photos">Free Wikimedia Photos</label>
+            <div class="search-row">
+              <input type="search" id="wikiSearchInput" class="input" placeholder="Search (Durga, Lotus, Taj Mahal...)" data-i18n-placeholder="search_photos" />
+              <button type="button" id="btnWikiSearch" class="btn btn-primary btn-sm" data-i18n="search">Go</button>
+            </div>
+            <div id="wikiPhotoGrid" class="photo-grid"></div>
           </div>
         </div>
 
-        <div class="field-row">
-          <div class="field-group flex-1">
-            <label for="shareCreatorName" data-i18n="creatorName">Creator Name</label>
-            <input type="text" id="shareCreatorName" class="form-control" data-i18n-placeholder="creatorNamePlaceholder" placeholder="Your Name" />
-          </div>
-          <div class="field-group flex-1">
-            <label for="shareCreatorCity" data-i18n="creatorCity">City (Optional)</label>
-            <input type="text" id="shareCreatorCity" class="form-control" data-i18n-placeholder="creatorCityPlaceholder" placeholder="City" />
+        <!-- TAB 5: COVER / PATCH BRUSH (v3) -->
+        <div class="drawer-panel" id="panel-draw">
+          <div class="panel-group card-soft">
+            <div class="toggle-row">
+              <label class="field-label mb-0" data-i18n="patch_brush_mode">Cover / Patch Brush Mode</label>
+              <label class="switch">
+                <input type="checkbox" id="chkBrushMode" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <p class="muted-xs" data-i18n="patch_brush_desc">Paint over old text or unwanted spots on any template image.</p>
+            <div class="slider-row">
+              <span data-i18n="brush_size">Size</span>
+              <input type="range" id="brushSizeRange" min="4" max="90" value="24" />
+              <span id="brushSizeVal" class="val-pill">24</span>
+            </div>
+            <div class="color-picker-row">
+              <input type="color" id="brushColorPicker" value="#ffffff" />
+              <span class="muted-sm" data-i18n="brush_color">Patch Color</span>
+            </div>
+            <div id="brushSwatches" class="swatch-grid"></div>
+            <button type="button" id="btnClearBrush" class="btn btn-outline btn-block" data-i18n="clear_brush">Clear Brush Strokes</button>
           </div>
         </div>
 
-        <button type="button" class="btn btn-accent btn-block" id="btnSubmitCommunity" data-i18n="submitForReview">Submit for Community Review</button>
+        <!-- TAB 6: YOU / PROFILE (v4 — Brand Kit, Language, My Designs, Share, Admin, PWA) -->
+        <div class="drawer-panel" id="panel-you">
+          <!-- 1. User / Shop Brand Kit Card -->
+          <div class="panel-group card-soft brand-kit-card">
+            <div class="card-head-row">
+              <h3 data-i18n="brand_kit_title">🏪 Shop / User Brand Kit</h3>
+              <span class="badge-amber">v4</span>
+            </div>
+            <div class="brand-logo-upload-row">
+              <img id="brandLogoPreview" src="logo.png" alt="Shop Logo" class="brand-kit-thumb" onerror="this.src=window.CRAFTA_FALLBACK_LOGO" />
+              <label class="btn btn-outline btn-sm file-btn">
+                <span data-i18n="upload_shop_logo">Upload Shop Logo</span>
+                <input type="file" id="brandLogoInput" accept="image/*" hidden />
+              </label>
+            </div>
+            <input type="text" id="brandShopName" class="input" placeholder="Shop / Your Name" data-i18n-placeholder="shop_name_ph" />
+            <input type="tel" id="brandShopPhone" class="input" placeholder="Phone / WhatsApp Number" data-i18n-placeholder="shop_phone_ph" />
+            <input type="text" id="brandShopAddress" class="input" placeholder="Shop Address / City" data-i18n-placeholder="shop_address_ph" />
+            <div class="btn-row-2">
+              <button type="button" id="btnSaveBrandKit" class="btn btn-primary btn-sm" data-i18n="save_brand_kit">Save Brand Kit</button>
+              <button type="button" id="btnInsertBrandFooter" class="btn btn-amber btn-sm" data-i18n="insert_footer_short">Insert Footer</button>
+            </div>
+          </div>
+
+          <!-- 2. 3-Language Switcher -->
+          <div class="panel-group card-soft">
+            <label class="field-label" data-i18n="language_label">🌐 App Language</label>
+            <div class="lang-switcher-full">
+              <button type="button" class="lang-btn active" data-lang="en">English (EN)</button>
+              <button type="button" class="lang-btn" data-lang="bn">বাংলা</button>
+              <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+            </div>
+          </div>
+
+          <!-- 3. My Designs & Community Share -->
+          <div class="panel-group">
+            <button type="button" id="btnOpenMyDesigns" class="btn btn-outline btn-block justify-start">
+              <span>📂</span> <span data-i18n="my_designs">My Designs</span>
+            </button>
+            <button type="button" id="btnOpenCommunityShare" class="btn btn-outline btn-block justify-start">
+              <span>🤝</span> <span data-i18n="share_community">Share Design to Community (With Credit)</span>
+            </button>
+          </div>
+
+          <!-- 4. Admin Panel & PWA Install -->
+          <div class="panel-group">
+            <button type="button" id="btnOpenAdmin" class="btn btn-outline btn-block justify-start admin-btn-rel">
+              <span>🛡️</span> <span data-i18n="admin_panel">Admin Panel</span>
+              <span id="adminPendingDot" class="pending-badge hidden">0</span>
+            </button>
+            <button type="button" id="btnInstallPwa" class="btn btn-primary btn-block justify-start">
+              <span>📲</span> <span data-i18n="install_app">Install Crafta App</span>
+            </button>
+          </div>
+
+          <!-- 5. Compact Quick Start Guide & Crafta v4 Badge -->
+          <div class="panel-group card-soft">
+            <h4 class="guide-title" data-i18n="quick_guide_title">⚡ Quick Start Guide</h4>
+            <ol class="quick-guide-list">
+              <li data-i18n="guide_1">Pick a template or blank size.</li>
+              <li data-i18n="guide_2">Tap text/stickers to move, resize, curve or apply 3D Gold.</li>
+              <li data-i18n="guide_3">Save your Shop Brand Kit for 1-tap poster footers.</li>
+              <li data-i18n="guide_4">Tap Export for HD 2× PNG, PDF, or direct WhatsApp Share.</li>
+            </ol>
+            <div class="version-footer">
+              <span class="crafta-v4-badge">Crafta v4</span>
+              <span class="muted-xs" data-i18n="made_for_india">Complete Indian Design Studio</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Canvas Stage -->
+      <main class="canvas-stage-wrap" id="canvasStageWrap">
+        <!-- Contextual Selection Bar (appears when an element is selected) -->
+        <div class="selection-bar hidden" id="selectionBar">
+          <button type="button" id="btnSelLayerUp" class="sel-btn" title="Bring Forward">⬆️</button>
+          <button type="button" id="btnSelLayerDown" class="sel-btn" title="Send Backward">⬇️</button>
+          <button type="button" id="btnSelDuplicate" class="sel-btn" title="Duplicate">📄</button>
+          <button type="button" id="btnSelCenter" class="sel-btn" title="Center">🎯</button>
+          <div class="sel-opacity-wrap" title="Opacity">
+            <span>💧</span>
+            <input type="range" id="selOpacityRange" min="10" max="100" value="100" />
+          </div>
+          <button type="button" id="btnSelDelete" class="sel-btn sel-danger" title="Delete">🗑️</button>
+        </div>
+
+        <!-- Interactive Canvas Viewport -->
+        <div class="canvas-viewport" id="canvasViewport">
+          <canvas id="designCanvas" width="1080" height="1080"></canvas>
+        </div>
+
+        <!-- Bottom Stage Bar: Multi-Page Manager + Quick Brand Footer + Zoom -->
+        <div class="stage-footer">
+          <div class="pages-bar">
+            <div id="pagePills" class="page-pills"></div>
+            <button type="button" id="btnAddPage" class="btn-mini" title="Add Page">+ <span data-i18n="page">Page</span></button>
+            <button type="button" id="btnDupPage" class="btn-mini" title="Duplicate Page">⧉</button>
+            <button type="button" id="btnDelPage" class="btn-mini" title="Delete Page">🗑️</button>
+          </div>
+          <div class="stage-right-tools">
+            <button type="button" id="btnStageBrandFooter" class="btn-mini btn-mini-amber" title="Insert Shop Brand Footer">🏪 <span data-i18n="brand_footer_btn">Brand Footer</span></button>
+            <button type="button" id="btnZoomOut" class="btn-mini">−</button>
+            <span id="zoomLabel" class="zoom-label">100%</span>
+            <button type="button" id="btnZoomIn" class="btn-mini">+</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3. MODALS (Export + WhatsApp Share, Size, My Designs, Community, Admin)
+       ========================================================= -->
+
+  <!-- Export Modal (HD 2x PNG/JPG, Multi-Page jsPDF, Direct WhatsApp Share) -->
+  <div id="exportModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="export_design">Export &amp; Share Design</h3>
+        <button type="button" class="icon-btn-sm modal-close" data-close-modal="exportModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Prominent Direct WhatsApp / Mobile Share (v4) -->
+        <button type="button" id="btnShareWhatsApp" class="btn btn-whatsapp btn-lg btn-block">
+          <span>💬</span> <span data-i18n="share_whatsapp">Share to WhatsApp / Phone</span>
+        </button>
+        <p class="muted-xs text-center" data-i18n="share_whatsapp_hint">Uses native mobile share sheet, or downloads PNG + opens WhatsApp.</p>
+
+        <hr class="divider" />
+
+        <div class="export-grid">
+          <button type="button" id="btnExportPng2x" class="btn btn-primary btn-block">
+            <span>🖼️</span> <span data-i18n="export_png_2x">Download HD 2× PNG</span>
+          </button>
+          <button type="button" id="btnExportJpg2x" class="btn btn-outline btn-block">
+            <span>📷</span> <span data-i18n="export_jpg_2x">Download HD 2× JPG</span>
+          </button>
+          <button type="button" id="btnExportPdf" class="btn btn-amber btn-block">
+            <span>📑</span> <span data-i18n="export_pdf">Download Multi-Page PDF</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal 5: Solo-Friendly Built-in Admin Portal (PIN-Locked, Default 1234) -->
-  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true">
-    <div class="modal-card modal-lg">
-      <div class="modal-header">
-        <div class="admin-head-title">
-          <h3 data-i18n="adminPanel">Admin Portal</h3>
-          <span class="sync-pill" id="cloudSyncPill">Local Mode</span>
-        </div>
-        <button type="button" class="icon-btn modal-close" data-close-modal="adminModal">&times;</button>
+  <!-- Canvas Size Modal -->
+  <div id="sizeModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="canvas_size_title">Canvas Size</h3>
+        <button type="button" class="icon-btn-sm modal-close" data-close-modal="sizeModal">✕</button>
       </div>
+      <div class="modal-body">
+        <div class="size-preset-list">
+          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1080,1080"><span data-i18n="size_instagram">Instagram Post</span><span>1080×1080</span></button>
+          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1080,1520"><span data-i18n="size_wedding">Wedding Card</span><span>1080×1520</span></button>
+          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1280,720"><span data-i18n="size_youtube">YouTube Thumbnail</span><span>1280×720</span></button>
+          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1240,1754"><span data-i18n="size_project">Project Front Page (A4)</span><span>1240×1754</span></button>
+          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1050,600"><span data-i18n="size_visiting">Visiting Card</span><span>1050×600</span></button>
+          <button type="button" class="btn btn-outline btn-block justify-between" data-set-size="1080,1920"><span data-i18n="size_status">WhatsApp / Reel Status</span><span>1080×1920</span></button>
+        </div>
+        <div class="custom-size-row">
+          <input type="number" id="customW" class="input" value="1080" min="300" max="3000" />
+          <span>×</span>
+          <input type="number" id="customH" class="input" value="1080" min="300" max="3000" />
+          <button type="button" id="btnApplyCustomSize" class="btn btn-primary btn-sm" data-i18n="apply">Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- My Designs Modal -->
+  <div id="myDesignsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h3 data-i18n="my_designs">My Designs</h3>
+        <button type="button" class="icon-btn-sm modal-close" data-close-modal="myDesignsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="save-current-row">
+          <input type="text" id="saveDesignTitleInput" class="input" placeholder="Design name..." data-i18n-placeholder="design_name_ph" />
+          <button type="button" id="btnSaveCurrentDesign" class="btn btn-primary btn-sm" data-i18n="save_now">Save Current</button>
+        </div>
+        <div id="myDesignsList" class="designs-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Community Share Modal (Zero-Payout Credit) -->
+  <div id="communityModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="share_community">Share Design to Community</h3>
+        <button type="button" class="icon-btn-sm modal-close" data-close-modal="communityModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-xs" data-i18n="community_note">Share your template free for Crafta users. Your creator name will be credited once approved by Admin.</p>
+        <input type="text" id="commTitleInput" class="input" placeholder="Template Title (e.g. Shubho Bijoya Card)" />
+        <input type="text" id="commCreatorInput" class="input" placeholder="Your Name (Creator Credit)" />
+        <select id="commCatSelect" class="input">
+          <option value="festivals">Festivals &amp; Occasions</option>
+          <option value="business">Business</option>
+          <option value="social">Social Media</option>
+          <option value="education">Education</option>
+        </select>
+        <select id="commSubSelect" class="input"></select>
+        <button type="button" id="btnSubmitCommunity" class="btn btn-primary btn-block" data-i18n="submit_for_review">Submit with Credit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN-Locked Admin Portal (PIN: 1234 + Bulk Multi-Image Firebase Uploader) -->
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h3>🛡️ <span data-i18n="admin_panel">Admin Panel</span></h3>
+        <button type="button" class="icon-btn-sm modal-close" data-close-modal="adminModal">✕</button>
+      </div>
       <div class="modal-body">
         <!-- PIN Lock View -->
-        <div id="adminLockView" class="admin-lock-box">
-          <p class="panel-hint" data-i18n="adminPinHint">Enter Admin PIN to manage templates, bulk uploads, moderation, and Firebase Cloud Sync (Default: 1234).</p>
-          <div class="pin-row">
-            <input type="password" id="adminPinInput" class="form-control" maxlength="10" inputmode="numeric" data-i18n-placeholder="pinPlaceholder" placeholder="PIN (1234)" />
-            <button type="button" class="btn btn-primary" id="btnUnlockAdmin" data-i18n="unlock">Unlock</button>
-          </div>
-          <div class="error-text" id="adminPinError"></div>
+        <div id="adminPinView" class="admin-pin-box">
+          <p data-i18n="enter_admin_pin">Enter Admin PIN (default: 1234)</p>
+          <input type="password" id="adminPinInput" class="input pin-input" maxlength="8" placeholder="••••" />
+          <button type="button" id="btnUnlockAdmin" class="btn btn-primary" data-i18n="unlock">Unlock</button>
         </div>
 
         <!-- Unlocked Admin Dashboard -->
-        <div id="adminDashboard" class="hidden">
-          <div class="sub-tabs" style="margin-bottom:14px;">
-            <button type="button" class="sub-tab active" data-admin-tab="bulk" data-i18n="adminBulkUpload">Bulk Upload</button>
-            <button type="button" class="sub-tab" data-admin-tab="upload" data-i18n="adminDirectUpload">Single Upload</button>
-            <button type="button" class="sub-tab" data-admin-tab="moderate">
-              <span data-i18n="adminModeration">Moderation</span>
-              <span class="count-badge" id="modCountBadge">0</span>
-            </button>
-            <button type="button" class="sub-tab" data-admin-tab="cloud" data-i18n="adminCloudSync">Cloud Sync</button>
+        <div id="adminDashboardView" class="hidden">
+          <div class="admin-section">
+            <h4 data-i18n="pending_approvals">Pending Community Templates</h4>
+            <div id="adminPendingList" class="pending-list"></div>
           </div>
 
-          <!-- Admin Tab 1: Bulk Multi-Image Firebase Uploader + URL Batch Import -->
-          <div class="admin-pane active" id="adminPaneBulk">
-            <h4 class="section-label" data-i18n="bulkUploadHeading">Bulk Upload Cards (Multi-Select)</h4>
-            <div class="field-row">
-              <div class="field-group flex-1">
-                <label for="bulkCategorySelect" data-i18n="category">Category</label>
-                <select id="bulkCategorySelect" class="form-control"></select>
-              </div>
-              <div class="field-group flex-1">
-                <label for="bulkSubcatSelect" data-i18n="subCategory">Sub-Folder</label>
-                <select id="bulkSubcatSelect" class="form-control"></select>
-              </div>
+          <hr class="divider" />
+
+          <div class="admin-section">
+            <h4 data-i18n="bulk_uploader_title">🚀 Bulk Multi-Image Firebase / Studio Uploader</h4>
+            <p class="muted-xs" data-i18n="bulk_uploader_desc">Upload multiple template images at once to Firebase Storage/Firestore (or save directly to local Studio library).</p>
+            <div class="btn-row-2">
+              <select id="bulkCatSelect" class="input">
+                <option value="festivals">Festivals &amp; Occasions</option>
+                <option value="business">Business</option>
+                <option value="social">Social Media</option>
+                <option value="education">Education</option>
+              </select>
+              <select id="bulkSubSelect" class="input"></select>
             </div>
-
-            <div class="field-row">
-              <div class="field-group flex-1">
-                <label for="bulkTitlePrefix" data-i18n="titlePrefix">Title Prefix (#1, #2...)</label>
-                <input type="text" id="bulkTitlePrefix" class="form-control" data-i18n-placeholder="titlePrefixPlaceholder" placeholder="e.g., Royal Wedding Card" />
-              </div>
-              <div class="field-group flex-1">
-                <label for="bulkSizePreset" data-i18n="canvasSize">Canvas Size</label>
-                <select id="bulkSizePreset" class="form-control"></select>
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div class="field-group flex-1">
-                <label for="bulkOverlaySelect" data-i18n="autoAttachOverlay">Auto-Attach Editable Text / Frame</label>
-                <select id="bulkOverlaySelect" class="form-control">
-                  <option value="none" data-i18n="phNone">None (Image Only)</option>
-                  <option value="wedding_bn_frame" data-i18n="phWeddingBnFrame">Bengali Wedding + Photo Frame</option>
-                  <option value="wedding_bn" data-i18n="phWeddingBn">Bengali Wedding Text</option>
-                  <option value="menu_bn" data-i18n="phMenuBn">Wedding Menu Text</option>
-                  <option value="birthday_frame" data-i18n="phBirthdayFrame">Birthday + Photo Frame</option>
-                  <option value="school_front" data-i18n="phSchoolFront">School Front Page Fields</option>
-                  <option value="offer_poster" data-i18n="phOffer">Shop Offer Headline</option>
-                  <option value="certificate" data-i18n="phCert">Certificate Fields</option>
-                </select>
-              </div>
-              <div class="field-group">
-                <label for="bulkCreditInput" data-i18n="creatorCreditOptional">Credit (Optional)</label>
-                <input type="text" id="bulkCreditInput" class="form-control" data-i18n-placeholder="creditPlaceholder" placeholder="Crafta Studio" />
-              </div>
-            </div>
-
-            <div class="field-group">
-              <label for="bulkFilesInput" data-i18n="selectMultipleImages">Select Multiple PNG / JPG / WebP Files</label>
-              <input type="file" id="bulkFilesInput" multiple accept="image/*" class="form-control" style="padding-top:6px;" />
-            </div>
-
-            <button type="button" class="btn btn-export btn-block" id="btnStartBulkUpload" data-i18n="startBulkUpload">Upload All Selected Cards</button>
-
-            <div class="bulk-progress-wrap hidden" id="bulkProgressWrap">
-              <div class="bulk-progress-head">
-                <span id="bulkProgressLabel"></span>
-                <strong id="bulkProgressCounter">0 / 0</strong>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" id="bulkProgressFill" style="width:0%;"></div>
-              </div>
-            </div>
-
-            <div class="panel-section">
-              <h4 class="section-label" data-i18n="bulkUrlImportTitle">Bulk Import URLs / GitHub cards/ List</h4>
-              <p class="panel-hint" data-i18n="bulkUrlImportHint">Paste one public image URL per line (uses the Category, Sub-Folder, Prefix &amp; Overlay selected above).</p>
-              <textarea id="bulkUrlsInput" class="form-control form-textarea" rows="4" placeholder="https://raw.githubusercontent.com/.../cards/wedding-01.jpg&#10;https://raw.githubusercontent.com/.../cards/wedding-02.jpg"></textarea>
-              <button type="button" class="btn btn-primary btn-block btn-sm" id="btnBulkImportUrls" style="margin-top:8px;" data-i18n="importUrlList">Import URL List</button>
-            </div>
-          </div>
-
-          <!-- Admin Tab 2: Direct Single Card / Sticker Uploader -->
-          <div class="admin-pane" id="adminPaneUpload">
-            <div class="field-row">
-              <div class="field-group flex-1">
-                <label for="adminItemTitle" data-i18n="designTitle">Design Title</label>
-                <input type="text" id="adminItemTitle" class="form-control" data-i18n-placeholder="designTitlePlaceholder" placeholder="e.g., Gold Durga Puja Card" />
-              </div>
-              <div class="field-group">
-                <label for="adminItemType" data-i18n="itemType">Type</label>
-                <select id="adminItemType" class="form-control">
-                  <option value="template" data-i18n="typeTemplateCard">Card / Template</option>
-                  <option value="sticker" data-i18n="typeSticker">Sticker / Element</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div class="field-group flex-1">
-                <label for="adminCategorySelect" data-i18n="category">Category</label>
-                <select id="adminCategorySelect" class="form-control"></select>
-              </div>
-              <div class="field-group flex-1">
-                <label for="adminSubcatSelect" data-i18n="subCategory">Sub-Folder</label>
-                <select id="adminSubcatSelect" class="form-control"></select>
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div class="field-group flex-1">
-                <label for="adminSizePreset" data-i18n="canvasSize">Canvas Size</label>
-                <select id="adminSizePreset" class="form-control"></select>
-              </div>
-              <div class="field-group flex-1">
-                <label for="adminPlaceholderSet" data-i18n="attachTextPlaceholders">Editable Text Overlay</label>
-                <select id="adminPlaceholderSet" class="form-control">
-                  <option value="none" data-i18n="phNone">None (Image Only)</option>
-                  <option value="wedding_bn_frame" data-i18n="phWeddingBnFrame">Bengali Wedding + Photo Frame</option>
-                  <option value="wedding_bn" data-i18n="phWeddingBn">Bengali Wedding Text</option>
-                  <option value="menu_bn" data-i18n="phMenuBn">Wedding Menu Text</option>
-                  <option value="birthday_frame" data-i18n="phBirthdayFrame">Birthday + Photo Frame</option>
-                  <option value="school_front" data-i18n="phSchoolFront">School Front Page Fields</option>
-                  <option value="offer_poster" data-i18n="phOffer">Shop Offer Headline</option>
-                  <option value="certificate" data-i18n="phCert">Certificate Fields</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div class="field-group flex-1">
-                <label for="adminUploadFile" data-i18n="chooseImageFile">Upload PNG / JPG from Phone</label>
-                <input type="file" id="adminUploadFile" accept="image/*" class="form-control" style="padding-top:6px;" />
-              </div>
-              <div class="field-group">
-                <label for="adminCreditInput" data-i18n="creatorCreditOptional">Credit (Optional)</label>
-                <input type="text" id="adminCreditInput" class="form-control" data-i18n-placeholder="creditPlaceholder" placeholder="Crafta Studio" />
-              </div>
-            </div>
-
-            <button type="button" class="btn btn-export btn-block" id="btnAdminPublish" data-i18n="publishLive">Publish Live Immediately</button>
-
-            <div class="panel-section">
-              <h4 class="section-label" data-i18n="publishedLiveItems">Published Live Items</h4>
-              <div class="admin-list" id="adminPublishedList"></div>
-            </div>
-          </div>
-
-          <!-- Admin Tab 3: 1-Tap Community Moderation -->
-          <div class="admin-pane" id="adminPaneModerate">
-            <p class="panel-hint" data-i18n="moderationHint">Approve community submissions to publish them live with creator credit, or reject/delete in 1 tap.</p>
-            <div class="admin-list" id="adminModerationList"></div>
-          </div>
-
-          <!-- Admin Tab 4: Firebase Cloud Sync & Optional API Keys -->
-          <div class="admin-pane" id="adminPaneCloud">
-            <div class="field-group">
-              <label for="firebaseConfigInput" data-i18n="firebaseConfigLabel">Firebase Web Config JSON (Firestore + Storage Cloud Sync)</label>
-              <textarea id="firebaseConfigInput" class="form-control form-textarea" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","appId":"..."}'></textarea>
-            </div>
-            <div class="btn-grid-2" style="margin-bottom:12px;">
-              <button type="button" class="btn btn-primary btn-sm" id="btnSaveFirebase" data-i18n="connectFirebase">Save &amp; Connect Cloud</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btnSyncNow" data-i18n="syncNow">Sync Now</button>
-            </div>
-            <button type="button" class="btn btn-danger btn-xs" id="btnDisconnectFirebase" data-i18n="disconnectCloud">Disconnect Cloud (Offline Mode)</button>
-
-            <div class="panel-section">
-              <h4 class="section-label" data-i18n="optionalStockKeys">Optional Stock Photo API Keys</h4>
-              <div class="field-row">
-                <div class="field-group flex-1">
-                  <label for="pixabayKeyInput" data-i18n="pixabayKeyLabel">Pixabay API Key</label>
-                  <input type="text" id="pixabayKeyInput" class="form-control" data-i18n-placeholder="optionalPlaceholder" placeholder="Optional" />
-                </div>
-                <div class="field-group flex-1">
-                  <label for="pexelsKeyInput" data-i18n="pexelsKeyLabel">Pexels API Key</label>
-                  <input type="text" id="pexelsKeyInput" class="form-control" data-i18n-placeholder="optionalPlaceholder" placeholder="Optional" />
-                </div>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" id="btnSaveStockKeys" data-i18n="saveKeys">Save API Keys</button>
-            </div>
-
-            <div class="panel-section">
-              <h4 class="section-label" data-i18n="changeAdminPin">Change Admin PIN</h4>
-              <div class="field-row">
-                <input type="password" id="newAdminPinInput" class="form-control flex-1" maxlength="10" data-i18n-placeholder="newPinPlaceholder" placeholder="New PIN" />
-                <button type="button" class="btn btn-outline btn-sm" id="btnSaveNewPin" data-i18n="updatePin">Update PIN</button>
-              </div>
-            </div>
+            <input type="text" id="bulkTitlePrefix" class="input" placeholder="Title prefix (e.g. Durga Puja Poster)" />
+            <input type="text" id="firebaseEndpointInput" class="input" placeholder="Optional Firebase Realtime DB / REST URL (leave blank for local)" />
+            <label class="btn btn-outline btn-block file-btn">
+              <span>📁</span> <span data-i18n="select_bulk_images">Select Multiple Images</span>
+              <input type="file" id="bulkImageFiles" accept="image/*" multiple hidden />
+            </label>
+            <div id="bulkUploadStatus" class="muted-xs"></div>
+            <button type="button" id="btnStartBulkUpload" class="btn btn-amber btn-block" data-i18n="start_bulk_upload">Upload All to Templates</button>
           </div>
         </div>
       </div>
@@ -878,7 +787,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
